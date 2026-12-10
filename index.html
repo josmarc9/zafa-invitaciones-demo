@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Valentina & Mateo — Gala Rubí v2 | ZAFA</title>
+  <title>Valentina & Mateo — 12 · 06 · 2027 | ZAFA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ruby-void: #140206;
+      --ruby-void: #120205;
       --ruby-deep: #24040A;
-      --ruby-mid: #5E0B1D;
+      --ruby-mid: #5C0A1C;
       --ruby-rich: #8A112A;
-      --gold-pale: #FAF0D1;
-      --gold-light: #F3DF9E;
-      --gold: #D4AE53;
-      --gold-deep: #966D20;
-      --cream: #F9F4EA;
-      --ink: #2A1418;
+      --gold-pale: #FBF1D4;
+      --gold-light: #F1DC9A;
+      --gold: #CFA84E;
+      --gold-deep: #8F681D;
+      --cream: #F8F3E8;
+      --cream-warm: #F2E9D8;
+      --ink: #291317;
       --ink-muted: #6C4B51;
       --serif: 'Cormorant Garamond', Georgia, serif;
       --script: 'Pinyon Script', cursive;
@@ -28,7 +29,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      background: #070608;
+      background: #070507;
       color: var(--cream);
       font-family: var(--sans);
       min-height: 100vh;
@@ -37,108 +38,38 @@
     }
 
     /* =========================================
-       DESKTOP PRESENTATION SHELL
+       VIEWPORT SHELL (CLEAN MOBILE-FIRST)
        ========================================= */
     .stage-shell {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 12px 24px;
+      padding: 20px 12px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(138, 17, 42, 0.28), transparent 55%),
-        radial-gradient(ellipse at 85% 95%, rgba(212, 174, 83, 0.12), transparent 50%),
-        #070608;
-    }
-
-    .topbar {
-      width: 100%;
-      max-width: 416px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(18, 14, 16, 0.9);
-      border: 1px solid rgba(212, 174, 83, 0.3);
-      backdrop-filter: blur(12px);
-    }
-
-    .topbar-brand {
-      font-family: var(--serif);
-      font-size: 13px;
-      letter-spacing: 2.5px;
-      font-weight: 600;
-      color: var(--gold-light);
-      white-space: nowrap;
-    }
-
-    .topbar-btns { display: flex; gap: 6px; }
-
-    .pill-ctrl {
-      background: rgba(212, 174, 83, 0.12);
-      color: var(--gold-pale);
-      border: 1px solid rgba(212, 174, 83, 0.36);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11px;
-      font-family: var(--sans);
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .pill-ctrl:hover { background: rgba(212, 174, 83, 0.26); }
-
-    /* Compact floating controls inside phone on mobile only */
-    .mobile-fab-bar {
-      display: none;
+        radial-gradient(ellipse at 50% 0%, rgba(138, 17, 42, 0.24), transparent 58%),
+        radial-gradient(ellipse at 85% 95%, rgba(207, 168, 78, 0.1), transparent 50%),
+        #070507;
     }
 
     .phone-viewport {
       position: relative;
       width: 100%;
       max-width: 410px;
-      height: 830px;
-      max-height: calc(100vh - 82px);
+      height: 844px;
+      max-height: calc(100vh - 40px);
       border-radius: 40px;
       overflow: hidden;
       background: var(--ruby-void);
-      border: 2px solid rgba(212, 174, 83, 0.34);
+      border: 1.5px solid rgba(207, 168, 78, 0.34);
       box-shadow:
-        0 34px 90px rgba(0, 0, 0, 0.85),
-        0 0 0 9px #100E10,
-        0 0 50px rgba(138, 17, 42, 0.28);
+        0 36px 96px rgba(0, 0, 0, 0.88),
+        0 0 0 9px #100D10,
+        0 0 48px rgba(138, 17, 42, 0.22);
     }
 
     @media (max-width: 520px) {
       .stage-shell { padding: 0; background: var(--ruby-void); }
-      .topbar { display: none; }
-      .mobile-fab-bar {
-        position: fixed;
-        top: 14px;
-        right: 14px;
-        z-index: 95;
-        display: flex;
-        gap: 8px;
-      }
-      .fab-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background: rgba(18, 4, 8, 0.72);
-        border: 1px solid rgba(212, 174, 83, 0.48);
-        color: var(--gold-pale);
-        font-size: 15px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        backdrop-filter: blur(10px);
-        cursor: pointer;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      }
       .phone-viewport {
         max-width: 100%;
         height: 100dvh;
@@ -148,6 +79,33 @@
         box-shadow: none;
       }
     }
+
+    /* Ultra-discreet corner icons (music + replay) */
+    .corner-ctrls {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 80;
+      display: flex;
+      gap: 7px;
+    }
+    .icon-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(18, 2, 5, 0.48);
+      border: 1px solid rgba(207, 168, 78, 0.4);
+      color: var(--gold-pale);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .icon-dot:hover { background: rgba(92, 10, 28, 0.72); border-color: var(--gold-light); }
+    .icon-dot.active { background: rgba(207, 168, 78, 0.34); border-color: var(--gold-pale); }
 
     .inv-scroll {
       height: 100%;
@@ -160,14 +118,14 @@
     .inv-scroll::-webkit-scrollbar { display: none; }
 
     /* =========================================
-       STAGE 1: REAL VELVET CURTAINS (BOTH HALVES CENTERED!) + 60FPS GLITTER
+       SCENE 1: PURE RUBY GLITTER + VELVET CURTAINS (NO APP UI)
        ========================================= */
     .opening-overlay {
       position: absolute;
       inset: 0;
       z-index: 60;
       overflow: hidden;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
     }
     .opening-overlay.finished {
       opacity: 0;
@@ -183,8 +141,8 @@
       z-index: 2;
       overflow: hidden;
       will-change: transform;
-      transition: transform 1.85s cubic-bezier(0.77, 0, 0.175, 1), filter 1.85s ease;
-      box-shadow: 0 0 42px rgba(0, 0, 0, 0.85);
+      transition: transform 2s cubic-bezier(0.77, 0, 0.175, 1), filter 2s ease;
+      box-shadow: 0 0 44px rgba(0, 0, 0, 0.85);
     }
     .curtain-panel::before {
       content: '';
@@ -194,40 +152,20 @@
       background-size: cover;
       background-position: right center;
     }
-    .curtain-panel.left {
-      left: 0;
-      transform-origin: left center;
-    }
-    .curtain-panel.right {
-      right: 0;
-      transform-origin: right center;
-    }
-    /* Mirror ONLY the inner texture on its own center so the panel stays from 50% to 100%! */
-    .curtain-panel.right::before {
-      transform: scaleX(-1);
-    }
+    .curtain-panel.left { left: 0; transform-origin: left center; }
+    .curtain-panel.right { right: 0; transform-origin: right center; }
+    .curtain-panel.right::before { transform: scaleX(-1); }
 
     .opening-overlay.parting .curtain-panel.left {
-      transform: translateX(-104%) scaleX(0.82);
+      transform: translateX(-104%) scaleX(0.8);
       filter: brightness(0.72);
     }
     .opening-overlay.parting .curtain-panel.right {
-      transform: translateX(104%) scaleX(0.82);
+      transform: translateX(104%) scaleX(0.8);
       filter: brightness(0.72);
     }
 
-    .curtain-seam-glow {
-      position: absolute;
-      top: 0; bottom: 0; left: 50%;
-      width: 2px;
-      transform: translateX(-50%);
-      background: linear-gradient(180deg, transparent, rgba(243, 223, 158, 0.65), transparent);
-      z-index: 3;
-      transition: opacity 0.5s ease;
-    }
-    .opening-overlay.parting .curtain-seam-glow { opacity: 0; }
-
-    #glitterPhysicsCanvas {
+    #glitterCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -235,14 +173,14 @@
       z-index: 5;
       touch-action: none;
       cursor: grab;
-      transition: opacity 0.85s ease;
+      transition: opacity 0.9s ease;
     }
-    .opening-overlay.parting #glitterPhysicsCanvas {
+    .opening-overlay.parting #glitterCanvas {
       opacity: 0;
       pointer-events: none;
     }
 
-    .opening-copy {
+    .opening-poetry {
       position: absolute;
       inset: 0;
       z-index: 7;
@@ -251,125 +189,91 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 32px 26px;
+      padding: 36px 28px;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 50%, rgba(20, 2, 6, 0.62) 0%, rgba(20, 2, 6, 0.25) 45%, transparent 78%);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      background: radial-gradient(circle at 50% 50%, rgba(18, 2, 5, 0.56) 0%, rgba(18, 2, 5, 0.2) 48%, transparent 78%);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
-    .opening-overlay.parting .opening-copy {
+    .opening-overlay.parting .opening-poetry {
       opacity: 0;
-      transform: scale(1.04);
+      transform: scale(1.03);
     }
 
-    .opening-eyebrow {
-      font-size: 10px;
-      letter-spacing: 3.6px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
-      margin-bottom: 12px;
-    }
-
-    .opening-headline {
+    .poetry-top {
       font-family: var(--serif);
-      font-size: 38px;
-      line-height: 1.06;
-      font-weight: 500;
-      color: var(--gold-pale);
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
-      margin-bottom: 12px;
-    }
-    .opening-headline em {
       font-style: italic;
+      font-size: 16px;
+      letter-spacing: 0.8px;
       color: var(--gold-light);
-    }
-
-    .opening-hint {
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: rgba(249, 244, 234, 0.9);
-      max-width: 260px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
-      margin-bottom: 22px;
-    }
-
-    .gesture-bar {
-      width: 164px;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
-      position: relative;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
       margin-bottom: 14px;
     }
-    .gesture-spark {
+
+    .poetry-main {
+      font-family: var(--serif);
+      font-size: 40px;
+      line-height: 1.04;
+      font-weight: 500;
+      color: var(--gold-pale);
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.95);
+      margin-bottom: 16px;
+    }
+    .poetry-main em { font-style: italic; color: var(--gold-light); }
+
+    .poetry-whisper {
+      font-size: 11px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: rgba(251, 241, 212, 0.82);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      margin-bottom: 24px;
+    }
+
+    .poetry-line {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      position: relative;
+      margin-bottom: 26px;
+    }
+    .poetry-spark {
       position: absolute;
-      top: -5px; left: 10%;
-      width: 11px; height: 11px;
+      top: -4px; left: 10%;
+      width: 9px; height: 9px;
       border-radius: 50%;
       background: #FFF9E6;
-      box-shadow: 0 0 16px 4px rgba(243, 223, 158, 0.85);
-      animation: glideSpark 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      box-shadow: 0 0 14px 3px rgba(241, 220, 154, 0.9);
+      animation: glideSpark 2.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
     }
     @keyframes glideSpark {
-      0% { left: 8%; opacity: 0.25; transform: scale(0.8); }
-      50% { left: 84%; opacity: 1; transform: scale(1.15); }
-      100% { left: 8%; opacity: 0.25; transform: scale(0.8); }
+      0% { left: 6%; opacity: 0.25; }
+      50% { left: 86%; opacity: 1; }
+      100% { left: 6%; opacity: 0.25; }
     }
 
-    .meter-text {
-      font-size: 10px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
-      margin-bottom: 20px;
-    }
-
-    .opening-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      width: 228px;
+    .poetry-tap {
       pointer-events: auto;
-    }
-
-    .btn-luxury {
-      background: linear-gradient(135deg, #FBF0CF 0%, #D9B356 48%, #A27622 100%);
-      color: #1D060A;
+      background: none;
       border: none;
-      border-radius: 999px;
-      padding: 12px 22px;
-      font-family: var(--sans);
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
-    }
-    .btn-luxury:hover { transform: translateY(-2px); filter: brightness(1.06); }
-
-    .btn-glass {
-      background: rgba(20, 2, 6, 0.68);
+      border-bottom: 1px solid rgba(241, 220, 154, 0.55);
+      padding: 6px 4px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
       color: var(--gold-pale);
-      border: 1px solid rgba(212, 174, 83, 0.52);
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-family: var(--sans);
-      font-size: 11px;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: background 0.25s ease, border-color 0.25s ease;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      transition: opacity 0.25s ease;
     }
-    .btn-glass:hover { background: rgba(94, 11, 29, 0.78); border-color: var(--gold-light); }
+    .poetry-tap:hover { opacity: 0.78; }
 
     /* =========================================
-       STAGE 2: CINEMATIC HERO STAGE
+       SCENE 2: THEATRICAL SPOTLIGHT STAGE (HERO)
        ========================================= */
     .hero-stage {
       position: relative;
-      height: 820px;
+      height: 844px;
       min-height: 100%;
       overflow: hidden;
       display: flex;
@@ -377,117 +281,54 @@
       justify-content: space-between;
       align-items: center;
       text-align: center;
-      padding: 46px 22px 30px;
-      background: #140206;
+      padding: 50px 24px 34px;
+      background: #120205;
     }
 
     .hero-bg-img {
       position: absolute;
-      inset: -4%;
+      inset: -3%;
       background-image: url('./assets/hero_stage.jpg');
       background-size: cover;
       background-position: center 48%;
       transform: scale(1.04);
-      transform-origin: center 55%;
-      transition: opacity 0.6s ease;
+      transform-origin: center 54%;
       z-index: 0;
     }
-    .hero-stage.active.mode-photo .hero-bg-img {
-      animation: waltzSway 9s ease-in-out infinite;
+    .hero-stage.active .hero-bg-img {
+      animation: cinemaDrift 11s ease-in-out infinite;
     }
-    @keyframes waltzSway {
-      0%   { transform: scale(1.03) translate(0px, 0px) rotate(0deg); }
-      25%  { transform: scale(1.06) translate(6px, -4px) rotate(0.75deg); }
-      50%  { transform: scale(1.04) translate(0px, -2px) rotate(0deg); }
-      75%  { transform: scale(1.06) translate(-6px, -4px) rotate(-0.75deg); }
-      100% { transform: scale(1.03) translate(0px, 0px) rotate(0deg); }
+    @keyframes cinemaDrift {
+      0%   { transform: scale(1.02) translate(0px, 0px); }
+      50%  { transform: scale(1.06) translate(0px, -6px); }
+      100% { transform: scale(1.02) translate(0px, 0px); }
     }
 
-    /* Breathing spotlight beam in photo/video mode */
-    .hero-spotlight-pulse {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 46% 52% at 50% 42%, rgba(251, 240, 207, 0.18), transparent 72%);
-      mix-blend-mode: screen;
-      pointer-events: none;
-      z-index: 1;
-      animation: spotBreathe 5.5s ease-in-out infinite;
-    }
-    @keyframes spotBreathe {
-      0%, 100% { opacity: 0.45; transform: scale(0.96); }
-      50%      { opacity: 0.95; transform: scale(1.05); }
-    }
-
-    /* Real MP4 loop video layer (cinematic warm ruby-gold grade) */
+    /* Optional future AI-animated dance clip drop-in */
     .hero-video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 42%;
       z-index: 0;
       opacity: 0;
-      filter: sepia(0.16) saturate(1.12) contrast(1.06) brightness(0.86);
       transition: opacity 0.7s ease;
     }
     .hero-video.ready { opacity: 1; }
 
-    /* Option 2: 60fps Animated Dancing Couple Canvas */
-    #danceCanvas {
+    .hero-spot-pulse {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      opacity: 0;
+      background: radial-gradient(ellipse 44% 52% at 50% 42%, rgba(251, 241, 212, 0.16), transparent 72%);
+      mix-blend-mode: screen;
       pointer-events: none;
-      transition: opacity 0.6s ease;
+      z-index: 1;
+      animation: spotPulse 5.5s ease-in-out infinite;
     }
-    .hero-stage.mode-illustrated #danceCanvas { opacity: 1; }
-    .hero-stage.mode-illustrated .hero-bg-img,
-    .hero-stage.mode-illustrated .hero-video { opacity: 0 !important; }
-
-    /* Compact Hero Mode Switcher bar for comparing Option 1 vs Option 2 */
-    .mode-switcher {
-      width: 100%;
-      max-width: 416px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .mode-pill {
-      background: rgba(18, 14, 16, 0.85);
-      color: rgba(249, 244, 234, 0.78);
-      border: 1px solid rgba(212, 174, 83, 0.28);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 11px;
-      font-family: var(--sans);
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-    .mode-pill.active {
-      background: linear-gradient(135deg, #FBF0CF, #D4AE53);
-      color: #1D060A;
-      font-weight: 600;
-      border-color: var(--gold-light);
-    }
-    @media (max-width: 520px) {
-      .mode-switcher {
-        position: fixed;
-        top: 14px;
-        left: 14px;
-        width: auto;
-        max-width: calc(100% - 110px);
-        margin: 0;
-        z-index: 95;
-        justify-content: flex-start;
-      }
-      .mode-pill { padding: 5px 9px; font-size: 10px; backdrop-filter: blur(10px); }
+    @keyframes spotPulse {
+      0%, 100% { opacity: 0.45; }
+      50%      { opacity: 0.95; }
     }
 
     .hero-vignette {
@@ -495,11 +336,11 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(20, 2, 6, 0.84) 0%,
-        rgba(20, 2, 6, 0.16) 28%,
-        rgba(20, 2, 6, 0.04) 52%,
-        rgba(20, 2, 6, 0.7) 76%,
-        rgba(20, 2, 6, 0.96) 100%
+        rgba(18, 2, 5, 0.84) 0%,
+        rgba(18, 2, 5, 0.16) 28%,
+        rgba(18, 2, 5, 0.04) 52%,
+        rgba(18, 2, 5, 0.68) 76%,
+        rgba(18, 2, 5, 0.96) 100%
       );
       z-index: 1;
     }
@@ -513,15 +354,6 @@
       pointer-events: none;
     }
 
-    .hero-inner-border {
-      position: absolute;
-      inset: 14px;
-      border: 1px solid rgba(212, 174, 83, 0.3);
-      border-radius: 22px;
-      pointer-events: none;
-      z-index: 3;
-    }
-
     .hero-top, .hero-bottom {
       position: relative;
       z-index: 4;
@@ -531,125 +363,109 @@
       align-items: center;
     }
 
-    .guest-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(20, 2, 6, 0.65);
-      border: 1px solid rgba(212, 174, 83, 0.42);
-      backdrop-filter: blur(8px);
-      font-size: 10.5px;
-      letter-spacing: 0.6px;
-      color: var(--gold-pale);
-      margin-bottom: 14px;
+    .guest-whisper {
+      font-size: 9.5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(241, 220, 154, 0.78);
+      margin-bottom: 12px;
     }
 
     .hero-kicker {
-      font-size: 10px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16px;
       color: var(--gold-light);
-      opacity: 0.9;
       margin-bottom: 4px;
     }
 
     .hero-couple {
       font-family: var(--serif);
-      font-size: 42px;
+      font-size: 46px;
       font-weight: 500;
-      line-height: 1.04;
+      line-height: 1.02;
       color: var(--gold-pale);
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
     }
     .hero-couple .amp {
       font-family: var(--script);
-      font-size: 40px;
+      font-size: 44px;
       color: var(--gold);
-      margin: 0 6px;
+      margin: 0 5px;
       font-weight: 400;
     }
 
     .hero-invite-line {
-      font-size: 11.5px;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      color: rgba(249, 244, 234, 0.86);
-      margin-bottom: 10px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      color: rgba(251, 241, 212, 0.9);
+      margin-bottom: 12px;
     }
 
     .hero-date-ribbon {
       font-family: var(--serif);
       font-variant-numeric: lining-nums;
-      font-size: 22px;
-      letter-spacing: 6px;
+      font-size: 24px;
+      letter-spacing: 7px;
       color: var(--gold-pale);
-      padding: 7px 22px;
-      border-top: 1px solid rgba(212, 174, 83, 0.48);
-      border-bottom: 1px solid rgba(212, 174, 83, 0.48);
-      margin-bottom: 8px;
+      padding: 8px 24px;
+      border-top: 1px solid rgba(207, 168, 78, 0.45);
+      border-bottom: 1px solid rgba(207, 168, 78, 0.45);
+      margin-bottom: 10px;
     }
 
     .hero-place {
-      font-size: 11px;
-      letter-spacing: 2.5px;
+      font-size: 10.5px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      color: rgba(249, 244, 234, 0.78);
-      margin-bottom: 16px;
+      color: rgba(248, 243, 232, 0.78);
+      margin-bottom: 18px;
     }
 
-    .cd-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      width: 100%;
-      max-width: 288px;
-      margin-bottom: 14px;
+    .cd-inline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 16px;
     }
-    .cd-cell {
-      background: rgba(20, 2, 6, 0.65);
-      border: 1px solid rgba(212, 174, 83, 0.3);
-      border-radius: 12px;
-      padding: 8px 4px;
-      backdrop-filter: blur(6px);
-    }
+    .cd-unit-wrap { text-align: center; }
     .cd-val {
       font-family: var(--serif);
       font-variant-numeric: lining-nums;
       font-size: 24px;
-      font-weight: 600;
       color: var(--gold-light);
       line-height: 1;
     }
-    .cd-unit {
-      font-size: 8.5px;
-      letter-spacing: 1.5px;
+    .cd-lbl {
+      font-size: 8px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: rgba(249, 244, 234, 0.65);
+      color: rgba(248, 243, 232, 0.58);
       margin-top: 3px;
     }
 
-    .scroll-hint {
-      font-size: 10px;
-      letter-spacing: 3px;
+    .scroll-cue {
+      font-size: 9px;
+      letter-spacing: 3.4px;
       text-transform: uppercase;
       color: var(--gold-light);
-      opacity: 0.85;
-      animation: floatCue 2.2s ease-in-out infinite;
+      opacity: 0.75;
+      animation: floatCue 2.4s ease-in-out infinite;
     }
     @keyframes floatCue {
-      0%, 100% { transform: translateY(0); opacity: 0.55; }
-      50% { transform: translateY(5px); opacity: 1; }
+      0%, 100% { transform: translateY(0); opacity: 0.45; }
+      50% { transform: translateY(5px); opacity: 0.95; }
     }
 
     /* =========================================
-       SEAMLESS SILK BANDS & CREAM EDITORIAL
+       COUTURE SURFACES (SEAMLESS SILK & IVORY PAPER)
        ========================================= */
     .silk-band {
       position: relative;
       background-image:
-        linear-gradient(180deg, rgba(20, 2, 6, 0.74) 0%, rgba(36, 4, 10, 0.34) 22%, rgba(36, 4, 10, 0.36) 78%, rgba(20, 2, 6, 0.78) 100%),
+        linear-gradient(180deg, rgba(18, 2, 5, 0.74) 0%, rgba(36, 4, 10, 0.34) 20%, rgba(36, 4, 10, 0.36) 80%, rgba(18, 2, 5, 0.8) 100%),
         url('./assets/silk_bg.jpg');
       background-size: cover;
       background-position: center;
@@ -657,107 +473,138 @@
 
     .band-section {
       position: relative;
-      padding: 58px 24px;
+      padding: 62px 26px;
     }
 
-    .cream-surface {
+    .paper-surface {
       position: relative;
       background: var(--cream);
       color: var(--ink);
-      padding: 64px 24px;
+      padding: 68px 26px;
     }
 
-    .lace-border-top, .lace-border-bottom {
+    /* Ornate gold lace scallop borders */
+    .lace-top, .lace-bottom {
       position: absolute;
       left: 0; right: 0;
-      height: 16px;
+      height: 18px;
       pointer-events: none;
       background-repeat: repeat-x;
-      background-size: 40px 16px;
+      background-size: 44px 18px;
     }
-    .lace-border-top {
+    .lace-top {
       top: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cpath d='M0 0 Q20 16 40 0' fill='none' stroke='%23D4AE53' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='9' r='2' fill='%23D4AE53'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='18' viewBox='0 0 44 18'%3E%3Cpath d='M0 0 Q22 17 44 0' fill='none' stroke='%23CFA84E' stroke-width='1.3'/%3E%3Cpath d='M6 0 Q22 12 38 0' fill='none' stroke='%23CFA84E' stroke-width='0.7' opacity='0.65'/%3E%3Ccircle cx='22' cy='10' r='1.8' fill='%23CFA84E'/%3E%3C/svg%3E");
     }
-    .lace-border-bottom {
+    .lace-bottom {
       bottom: 0;
       transform: rotate(180deg);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cpath d='M0 0 Q20 16 40 0' fill='none' stroke='%23D4AE53' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='9' r='2' fill='%23D4AE53'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='18' viewBox='0 0 44 18'%3E%3Cpath d='M0 0 Q22 17 44 0' fill='none' stroke='%23CFA84E' stroke-width='1.3'/%3E%3Cpath d='M6 0 Q22 12 38 0' fill='none' stroke='%23CFA84E' stroke-width='0.7' opacity='0.65'/%3E%3Ccircle cx='22' cy='10' r='1.8' fill='%23CFA84E'/%3E%3C/svg%3E");
     }
 
     .reveal-el {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal-el.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal-el.in { opacity: 1; transform: translateY(0); }
 
     .kicker {
       text-align: center;
-      font-size: 10px;
-      letter-spacing: 3.8px;
+      font-size: 9.5px;
+      letter-spacing: 4px;
       text-transform: uppercase;
       color: var(--gold-light);
       margin-bottom: 8px;
     }
-    .cream-surface .kicker { color: var(--gold-deep); }
+    .paper-surface .kicker { color: var(--gold-deep); }
 
     .heading {
       text-align: center;
       font-family: var(--serif);
-      font-size: 36px;
+      font-size: 38px;
       font-weight: 500;
-      line-height: 1.08;
+      line-height: 1.06;
       color: var(--gold-pale);
       margin-bottom: 12px;
     }
-    .cream-surface .heading { color: var(--ink); }
+    .paper-surface .heading { color: var(--ink); }
 
-    .lead {
+    .sub-italic {
       text-align: center;
-      font-size: 13px;
-      line-height: 1.65;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.5;
       max-width: 300px;
       margin: 0 auto 28px;
-      color: rgba(249, 244, 234, 0.86);
+      color: rgba(251, 241, 212, 0.86);
     }
-    .cream-surface .lead { color: var(--ink-muted); }
+    .paper-surface .sub-italic { color: var(--ink-muted); }
+
+    .hairline-divider {
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 26px auto;
+    }
+
+    /* Editorial luxury buttons */
+    .btn-editorial-gold {
+      display: inline-block;
+      background: linear-gradient(135deg, #FBF1D4 0%, #D5AE54 50%, #9E7220 100%);
+      color: #1C0409;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .btn-editorial-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-editorial-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--gold-pale);
+      border: 1px solid rgba(207, 168, 78, 0.6);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+    .btn-editorial-outline:hover { background: rgba(207, 168, 78, 0.14); }
 
     /* =========================================
-       STAGE 3: SCROLL-LINKED LACE ENVELOPE (FIXED Z-INDEX!)
+       SCENE 3: RED LACE ENVELOPE (SCROLL-DRIVEN)
        ========================================= */
     .env-container {
-      max-width: 318px;
-      margin: 26px auto 8px;
+      max-width: 320px;
+      margin: 22px auto 6px;
       perspective: 1100px;
     }
-
     .env-scene {
       position: relative;
-      height: 355px;
+      height: 365px;
       cursor: pointer;
     }
-
-    /* Back wall inside envelope */
     .env-back {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 170px;
-      border-radius: 14px;
-      background: #3A0510;
-      z-index: 1;
+      position: absolute; left: 0; right: 0; bottom: 0;
+      height: 172px; border-radius: 14px; background: #37040E; z-index: 1;
     }
-
-    /* Flap drops behind the letter as soon as it opens past 35% */
     .env-flap-3d {
-      position: absolute;
-      bottom: 74px;
-      left: 0; right: 0;
-      height: 96px;
-      background: linear-gradient(180deg, #8F132C, #520817);
+      position: absolute; bottom: 76px; left: 0; right: 0; height: 96px;
+      background: linear-gradient(180deg, #8E122B, #500716);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transform: rotateX(calc(var(--open, 0) * 178deg));
@@ -766,608 +613,654 @@
     }
     .env-scene.flap-behind .env-flap-3d {
       z-index: 1;
-      background: linear-gradient(180deg, #4B0715, #690C20);
+      background: linear-gradient(180deg, #470614, #680B1F);
     }
-
     .env-letter {
-      position: absolute;
-      left: 14px; right: 14px; bottom: 20px;
-      background: linear-gradient(180deg, #FDF9F1, #F3E9D7);
+      position: absolute; left: 14px; right: 14px; bottom: 22px;
+      background: linear-gradient(180deg, #FDF9F1, #F4EAD9);
       color: var(--ink);
       border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      padding: 22px 18px 24px;
+      border-radius: 10px;
+      padding: 24px 20px 26px;
       text-align: center;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
       z-index: 2;
       will-change: transform;
-      transform: translateY(calc(16px - var(--open, 0) * 150px)) scale(calc(0.94 + var(--open, 0) * 0.06));
+      transform: translateY(calc(16px - var(--open, 0) * 155px)) scale(calc(0.94 + var(--open, 0) * 0.06));
       transition: transform 0.16s linear;
     }
     .env-letter::before {
       content: '';
-      position: absolute;
-      inset: 7px;
-      border: 1px solid rgba(212, 174, 83, 0.38);
-      border-radius: 7px;
+      position: absolute; inset: 7px;
+      border: 1px solid rgba(207, 168, 78, 0.42);
+      border-radius: 6px;
       pointer-events: none;
     }
     .env-letter h3 {
       font-family: var(--script);
-      font-size: 32px;
-      font-weight: 400;
-      color: var(--ruby-mid);
-      margin-bottom: 6px;
+      font-size: 32px; font-weight: 400; color: var(--ruby-mid); margin-bottom: 8px;
     }
     .env-letter p {
       font-family: var(--serif);
-      font-size: 15.5px;
-      line-height: 1.52;
-      color: #46262C;
+      font-size: 15.5px; line-height: 1.55; color: #45252B;
     }
-
     .env-body {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 170px;
+      position: absolute; left: 0; right: 0; bottom: 0; height: 172px;
       border-radius: 14px;
       background:
-        linear-gradient(145deg, rgba(138, 17, 42, 0.94), rgba(74, 7, 22, 0.97)),
+        linear-gradient(145deg, rgba(138, 17, 42, 0.94), rgba(70, 6, 20, 0.98)),
         url('./assets/silk_bg.jpg');
       background-size: cover;
-      border: 1.5px solid rgba(212, 174, 83, 0.62);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
-      z-index: 3;
-      overflow: hidden;
+      border: 1.5px solid rgba(207, 168, 78, 0.65);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.62);
+      z-index: 3; overflow: hidden;
     }
-    .env-body::after {
+    /* Delicate lace border trim inside envelope */
+    .env-body::before {
       content: '';
-      position: absolute;
-      inset: 8px;
-      border: 1px dashed rgba(243, 223, 158, 0.42);
-      border-radius: 9px;
+      position: absolute; inset: 7px;
+      border: 1.5px dotted rgba(251, 241, 212, 0.5);
+      border-radius: 10px;
     }
-
     .env-seal {
-      position: absolute;
-      left: 50%; bottom: 62px;
-      width: 54px; height: 54px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #FFF3CA, #D4AE53 55%, #8F651A 100%);
+      position: absolute; left: 50%; bottom: 64px;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #FFF4CD, #CFA84E 55%, #8A6018 100%);
       color: #36050F;
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 700;
-      font-size: 18px;
+      font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 18px;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-      z-index: 5;
+      z-index: 5; pointer-events: none;
       transform: translateX(-50%) scale(calc(1 - var(--open, 0) * 0.4));
       opacity: calc(1 - var(--open, 0) * 1.6);
-      pointer-events: none;
       transition: transform 0.16s linear, opacity 0.16s linear;
     }
 
-    .env-caption {
-      text-align: center;
-      font-size: 11px;
-      letter-spacing: 0.6px;
-      color: var(--gold-light);
-      opacity: 0.82;
-      margin-top: 12px;
-    }
-
     /* =========================================
-       STAGE 4: 3D FLIP CALENDAR
+       SCENE 4: FULL-MONTH 3D FLIP CALENDAR PAD
        ========================================= */
-    .cal-stage {
-      perspective: 1100px;
-      max-width: 288px;
-      margin: 0 auto;
+    .cal-pad-wrap {
+      perspective: 1200px;
+      max-width: 312px;
+      margin: 0 auto 22px;
     }
-
-    .cal-book {
+    .cal-pad {
       position: relative;
-      background: rgba(16, 3, 6, 0.86);
-      border: 1.5px solid rgba(212, 174, 83, 0.72);
-      border-radius: 20px;
-      padding: 20px 18px 22px;
-      text-align: center;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58);
-      backdrop-filter: blur(8px);
-    }
-
-    .cal-spiral {
-      display: flex; justify-content: center; gap: 52px;
-      margin-top: -30px; margin-bottom: 12px;
-    }
-    .cal-spiral span {
-      width: 11px; height: 24px; border-radius: 999px;
-      background: linear-gradient(180deg, var(--gold-pale), var(--gold-deep));
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-    }
-
-    .cal-leaf {
-      transform-origin: top center;
-      transition: transform 0.52s cubic-bezier(0.64, 0.04, 0.35, 1), opacity 0.3s ease;
-    }
-    .cal-leaf.turning {
-      transform: rotateX(-82deg);
-      opacity: 0.15;
-    }
-
-    .cal-month-lbl {
-      font-size: 11px;
-      letter-spacing: 3.5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-    .cal-big-day {
-      font-family: var(--serif);
-      font-variant-numeric: lining-nums;
-      font-size: 72px;
-      line-height: 0.96;
-      font-weight: 600;
-      color: var(--gold-pale);
-      text-shadow: 0 4px 20px rgba(212, 174, 83, 0.25);
-    }
-    .cal-detail {
-      font-size: 12.5px;
-      color: rgba(249, 244, 234, 0.86);
-      margin: 10px 0 18px;
-      min-height: 34px;
-    }
-    .cal-dots {
-      display: flex; justify-content: center; gap: 6px; margin-bottom: 16px;
-    }
-    .cal-dots i {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: rgba(212, 174, 83, 0.3);
-      transition: all 0.25s ease;
-    }
-    .cal-dots i.on { width: 18px; border-radius: 99px; background: var(--gold-light); }
-
-    .cal-btns { display: flex; gap: 8px; justify-content: center; }
-
-    /* =========================================
-       STAGE 5: TIMELINE (CREAM EDITORIAL)
-       ========================================= */
-    .timeline-list {
-      position: relative;
-      max-width: 316px;
-      margin: 0 auto;
-      padding-left: 28px;
-    }
-    .timeline-list::before {
-      content: '';
-      position: absolute;
-      left: 7px; top: 10px; bottom: 10px;
-      width: 1.5px;
-      background: linear-gradient(180deg, var(--gold), rgba(150, 109, 32, 0.2));
-    }
-    .tl-row {
-      position: relative;
-      background: #FFFFFF;
-      border: 1px solid rgba(150, 109, 32, 0.22);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 20px rgba(42, 20, 24, 0.05);
-    }
-    .tl-row:last-child { margin-bottom: 0; }
-    .tl-row::before {
-      content: '';
-      position: absolute;
-      left: -26px; top: 20px;
-      width: 11px; height: 11px;
-      border-radius: 50%;
-      background: var(--ruby-mid);
-      border: 2px solid var(--gold);
-    }
-    .tl-hour {
-      font-size: 10.5px; font-weight: 600; letter-spacing: 1.8px; color: var(--ruby-mid);
-    }
-    .tl-title {
-      font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--ink); margin-top: 2px;
-    }
-    .tl-sub {
-      font-size: 12px; color: var(--ink-muted); margin-top: 2px;
-    }
-
-    /* =========================================
-       STAGE 6: ARCHED BALLROOM LOCATION
-       ========================================= */
-    .arch-frame {
-      max-width: 280px;
-      margin: 0 auto 20px;
-      padding: 8px;
-      border: 1.5px solid rgba(212, 174, 83, 0.7);
-      border-radius: 150px 150px 16px 16px;
-      background: rgba(20, 2, 6, 0.55);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-    .arch-photo {
-      width: 100%;
-      height: 290px;
-      border-radius: 142px 142px 10px 10px;
-      background-image: url('./assets/ballroom_venue.jpg');
-      background-size: cover;
-      background-position: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .arch-photo::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 55%, rgba(20, 2, 6, 0.75) 100%);
-    }
-
-    .venue-panel {
-      background: rgba(16, 3, 6, 0.74);
-      border: 1px solid rgba(212, 174, 83, 0.34);
-      border-radius: 18px;
-      padding: 18px;
-      text-align: center;
-      backdrop-filter: blur(8px);
-    }
-    .venue-name {
-      font-family: var(--serif);
-      font-size: 25px;
-      color: var(--gold-pale);
-      margin-bottom: 4px;
-    }
-    .venue-addr {
-      font-size: 12px;
-      color: rgba(249, 244, 234, 0.78);
-      margin-bottom: 16px;
-    }
-    .map-btn-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
-    }
-    .info-duo {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left;
-    }
-    .info-chip {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(212, 174, 83, 0.22);
-      border-radius: 12px;
-      padding: 11px 10px;
-    }
-    .info-chip strong {
-      display: block; font-size: 11px; color: var(--gold-light); margin-bottom: 3px;
-    }
-    .info-chip span {
-      display: block; font-size: 11px; line-height: 1.4; color: rgba(249, 244, 234, 0.78);
-    }
-
-    /* =========================================
-       STAGE 7: TACTILE DRESS CODE
-       ========================================= */
-    .swatches {
-      display: flex; justify-content: center; gap: 16px; margin: 18px 0 16px;
-    }
-    .sw-btn {
-      background: none; border: none; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 7px;
-      color: var(--gold-pale);
-    }
-    .sw-circle {
-      width: 48px; height: 48px; border-radius: 50%;
-      border: 2px solid rgba(212, 174, 83, 0.55);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-    }
-    .sw-btn.active .sw-circle {
-      transform: scale(1.14);
-      box-shadow: 0 0 0 3px rgba(243, 223, 158, 0.42), 0 10px 24px rgba(0, 0, 0, 0.55);
-    }
-    .sw-label { font-size: 10.5px; letter-spacing: 0.6px; }
-
-    .dress-tip-box {
-      background: rgba(16, 3, 6, 0.72);
-      border: 1px solid rgba(212, 174, 83, 0.34);
-      border-radius: 14px;
-      padding: 13px 16px;
-      text-align: center;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--cream);
-      backdrop-filter: blur(8px);
-      margin-bottom: 12px;
-    }
-
-    /* =========================================
-       STAGE 8: FULL RSVP + ZAFA QR
-       ========================================= */
-    .rsvp-box {
-      background: #FFFFFF;
-      border: 1.5px solid var(--gold);
-      border-radius: 20px;
-      padding: 22px 18px;
-      box-shadow: 0 16px 40px rgba(42, 20, 24, 0.08);
-    }
-    .rsvp-choices {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
-    }
-    .rsvp-opt {
-      padding: 12px 10px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(150, 109, 32, 0.32);
       background: var(--cream);
       color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 600;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px 16px 18px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.58), 0 6px 0 -2px #E8DEC8, 0 11px 0 -4px #D8CAAE;
       cursor: pointer;
-      transition: all 0.22s ease;
     }
-    .rsvp-opt.on {
-      background: var(--ruby-mid);
-      color: var(--gold-pale);
-      border-color: var(--ruby-mid);
+    .cal-rings {
+      display: flex; justify-content: center; gap: 46px;
+      margin-top: -30px; margin-bottom: 12px;
+    }
+    .cal-rings span {
+      width: 10px; height: 22px; border-radius: 99px;
+      background: linear-gradient(180deg, var(--gold-pale), var(--gold-deep));
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+    .cal-page {
+      transform-origin: top center;
+      transition: transform 0.5s cubic-bezier(0.64, 0.04, 0.35, 1), opacity 0.28s ease;
+    }
+    .cal-page.flipping {
+      transform: rotateX(-86deg);
+      opacity: 0.12;
+    }
+    .cal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(143, 104, 29, 0.26);
+      padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .cal-month-title {
+      font-family: var(--serif);
+      font-size: 22px; font-weight: 600; color: var(--ruby-mid);
+      letter-spacing: 1px;
+    }
+    .cal-year {
+      font-family: var(--serif);
+      font-variant-numeric: lining-nums;
+      font-size: 14px; color: var(--gold-deep); letter-spacing: 2px;
+    }
+    .cal-weekdays, .cal-days {
+      display: grid; grid-template-columns: repeat(7, 1fr); text-align: center;
+    }
+    .cal-weekdays span {
+      font-size: 9px; font-weight: 600; letter-spacing: 1px;
+      color: var(--ink-muted); padding-bottom: 6px;
+    }
+    .cal-days span {
+      font-family: var(--serif);
+      font-variant-numeric: lining-nums;
+      font-size: 15px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ink);
+      position: relative;
+    }
+    .cal-days span.wedding-day {
+      font-weight: 700;
+      color: var(--ruby-mid);
+    }
+    .cal-days span.wedding-day::after {
+      content: '';
+      position: absolute;
+      width: 28px; height: 28px;
+      border: 1.8px solid var(--ruby-rich);
+      border-radius: 50% 44% 52% 48%;
+      box-shadow: 0 0 0 2px rgba(207, 168, 78, 0.35);
+    }
+    .cal-tap-hint {
+      text-align: center;
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold-deep); margin-top: 10px;
+    }
+    .cal-footer-copy {
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 19px; color: var(--gold-pale);
+      margin-bottom: 4px;
+    }
+    .cal-footer-sub {
+      text-align: center;
+      font-family: var(--serif); font-style: italic;
+      font-size: 15px; color: rgba(251, 241, 212, 0.8);
+      margin-bottom: 18px;
     }
 
-    .inp-group { margin-bottom: 12px; text-align: left; }
-    .inp-group label {
-      display: block;
-      font-size: 10.5px;
+    /* =========================================
+       SCENE 5: PURE EDITORIAL TIMELINE (NO SAAS CARDS)
+       ========================================= */
+    .editorial-timeline {
+      position: relative;
+      max-width: 300px;
+      margin: 12px auto 0;
+    }
+    .editorial-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 8px; bottom: 8px;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent, rgba(143, 104, 29, 0.55) 12%, rgba(143, 104, 29, 0.55) 88%, transparent);
+    }
+    .et-row {
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 0;
+    }
+    .et-time {
+      text-align: right;
+      font-family: var(--serif);
+      font-variant-numeric: lining-nums;
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      color: var(--ruby-mid);
       font-weight: 600;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+    }
+    .et-dot {
+      width: 8px; height: 8px;
+      margin: 0 auto;
+      transform: rotate(45deg);
+      background: var(--gold);
+      border: 1px solid var(--ruby-mid);
+      position: relative; z-index: 2;
+    }
+    .et-event {
+      text-align: left;
+    }
+    .et-event strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .et-event span {
+      display: block;
+      font-size: 11px;
       color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* =========================================
+       SCENE 6: ARCHED BALLROOM + REAL EMBEDDED MAP
+       ========================================= */
+    .arch-frame {
+      max-width: 276px;
+      margin: 0 auto 22px;
+      padding: 7px;
+      border: 1px solid rgba(207, 168, 78, 0.72);
+      border-radius: 150px 150px 12px 12px;
+      background: rgba(18, 2, 5, 0.45);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.58);
+    }
+    .arch-photo {
+      width: 100%; height: 286px;
+      border-radius: 142px 142px 8px 8px;
+      background-image: url('./assets/ballroom_venue.jpg');
+      background-size: cover; background-position: center;
+    }
+
+    .venue-title {
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 28px; color: var(--gold-pale);
+      margin-bottom: 4px;
+    }
+    .venue-address {
+      text-align: center;
+      font-size: 11.5px; letter-spacing: 1px;
+      color: rgba(248, 243, 232, 0.78);
+      margin-bottom: 18px;
+    }
+
+    .map-embed-wrap {
+      width: 100%;
+      height: 175px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(207, 168, 78, 0.48);
+      margin-bottom: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+    }
+    .map-embed-wrap iframe {
+      width: 100%; height: 100%; border: 0;
+      filter: sepia(0.28) contrast(1.05) brightness(0.92);
+    }
+
+    .venue-links {
+      display: flex; justify-content: center; gap: 10px; margin-bottom: 24px;
+    }
+
+    .editorial-duo {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+      border-top: 1px solid rgba(207, 168, 78, 0.28);
+      padding-top: 18px;
+    }
+    .ed-col h4 {
+      font-family: var(--serif);
+      font-size: 18px; color: var(--gold-light);
       margin-bottom: 5px;
     }
-    .inp-group input, .inp-group select {
+    .ed-col p {
+      font-size: 11.5px; line-height: 1.55; color: rgba(248, 243, 232, 0.8);
+    }
+
+    /* =========================================
+       SCENE 7: COUTURE DRESS CODE (TEXTURES + 5 TONES + HER/HIM)
+       ========================================= */
+    .fabric-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin-bottom: 22px;
+    }
+    .fabric-swatch {
+      text-align: center;
+    }
+    .fabric-tex {
+      height: 62px; border-radius: 10px;
+      border: 1px solid rgba(207, 168, 78, 0.5);
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .tex-satin {
+      background: linear-gradient(125deg, #3B0712 0%, #8A152E 35%, #C95B6E 50%, #520918 75%, #2B040C 100%);
+    }
+    .tex-velvet {
+      background: radial-gradient(circle at 30% 25%, #6A0C20, #2E040D 65%, #160206 100%);
+    }
+    .tex-sequins {
+      background:
+        radial-gradient(circle, rgba(251, 241, 212, 0.85) 1px, transparent 1.5px) 0 0 / 7px 7px,
+        radial-gradient(circle, rgba(207, 168, 78, 0.75) 1px, transparent 1.5px) 3.5px 3.5px / 7px 7px,
+        linear-gradient(135deg, #543711, #1F1206);
+    }
+    .fabric-swatch span {
+      font-family: var(--serif); font-style: italic;
+      font-size: 14px; color: var(--gold-light);
+    }
+
+    .tone-row {
+      display: flex; justify-content: center; gap: 12px; margin-bottom: 14px;
+    }
+    .tone-btn {
+      background: none; border: none; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: var(--gold-pale);
+    }
+    .tone-dot {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1.5px solid rgba(207, 168, 78, 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tone-btn.active .tone-dot {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 3px rgba(241, 220, 154, 0.35);
+    }
+    .tone-lbl { font-size: 9.5px; letter-spacing: 0.4px; opacity: 0.88; }
+
+    .tone-note {
+      text-align: center;
+      font-family: var(--serif); font-style: italic;
+      font-size: 15.5px; line-height: 1.5;
+      color: var(--gold-pale);
+      min-height: 46px;
+      margin-bottom: 18px;
+    }
+
+    .avoid-line {
+      text-align: center;
+      font-size: 11px; letter-spacing: 1px;
+      color: var(--gold-light);
+      margin-top: 18px;
+      opacity: 0.9;
+    }
+
+    /* =========================================
+       SCENE 8A: EDITORIAL GIFTS & GUEST NOTES (PAPER)
+       ========================================= */
+    .note-block {
+      text-align: center;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    .note-block h3 {
+      font-family: var(--serif);
+      font-size: 26px; font-weight: 500;
+      color: var(--ruby-mid);
+      margin-bottom: 6px;
+    }
+    .note-block p {
+      font-size: 12.5px; line-height: 1.65; color: var(--ink-muted);
+    }
+
+    /* =========================================
+       SCENE 8B: DEEP RUBY COUTURE RSVP + ZAFA QR
+       ========================================= */
+    .rsvp-ruby {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(138, 17, 42, 0.55), transparent 65%),
+        linear-gradient(180deg, #3A0611 0%, #24040A 60%, #140206 100%);
+      padding: 64px 26px 46px;
+      color: var(--cream);
+    }
+
+    .rsvp-form {
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .rsvp-toggle-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-bottom: 18px;
+    }
+    .rsvp-pill {
+      padding: 12px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(207, 168, 78, 0.5);
+      background: rgba(18, 2, 5, 0.45);
+      color: var(--gold-pale);
+      font-family: var(--serif);
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .rsvp-pill.on {
+      background: linear-gradient(135deg, #FBF1D4, #CFA84E);
+      color: #1D0409;
+      font-weight: 600;
+      border-color: var(--gold-pale);
+    }
+
+    .ed-field {
+      margin-bottom: 16px;
+    }
+    .ed-field label {
+      display: block;
+      font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .ed-field input, .ed-field select {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #DFCEB4;
-      background: #FFFDF9;
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 13px;
+      padding: 10px 4px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(207, 168, 78, 0.48);
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: 17px;
       outline: none;
     }
-    .inp-group input:focus, .inp-group select:focus { border-color: var(--ruby-mid); }
+    .ed-field select option { background: #24040A; color: var(--cream); }
+    .ed-field input::placeholder { color: rgba(248, 243, 232, 0.45); font-style: italic; }
+    .ed-field input:focus, .ed-field select:focus { border-bottom-color: var(--gold-pale); }
 
-    .btn-submit-rsvp {
+    .rsvp-submit-btn {
       width: 100%;
+      margin-top: 10px;
       padding: 13px;
-      border-radius: 12px;
+      border-radius: 999px;
       border: none;
-      background: linear-gradient(135deg, #8A112A, #520817);
-      color: var(--gold-pale);
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
+      background: linear-gradient(135deg, #FBF1D4 0%, #D5AE54 50%, #9E7220 100%);
+      color: #1C0409;
+      font-family: var(--sans);
+      font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
       cursor: pointer;
-      margin-top: 4px;
     }
-    .btn-wa-rsvp {
+    .rsvp-wa-btn {
       width: 100%;
       margin-top: 10px;
       padding: 11px;
-      border-radius: 12px;
-      border: none;
-      background: #1B7A43;
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 243, 232, 0.32);
+      background: rgba(27, 122, 67, 0.25);
+      color: var(--cream);
+      font-size: 11px; letter-spacing: 1px;
       cursor: pointer;
     }
 
-    .rsvp-toast {
+    .rsvp-msg {
       display: none;
-      margin-top: 12px;
-      padding: 11px 12px;
+      margin-top: 14px;
+      padding: 10px 14px;
       border-radius: 10px;
-      background: #ECF7F0;
-      border: 1px solid #B5DEC2;
-      color: #175732;
-      font-size: 12px;
+      border: 1px solid rgba(207, 168, 78, 0.45);
+      background: rgba(18, 2, 5, 0.55);
+      color: var(--gold-pale);
+      font-family: var(--serif);
+      font-size: 15.5px;
       text-align: center;
     }
-    .rsvp-toast.show { display: block; }
+    .rsvp-msg.show { display: block; }
 
-    .zafa-qr-card {
-      margin-top: 22px;
-      padding: 20px;
-      border-radius: 18px;
-      background: #140206;
-      border: 1.5px solid var(--gold);
+    /* Refined Zafa Entry QR */
+    .qr-section {
+      max-width: 280px;
+      margin: 34px auto 0;
+      padding-top: 26px;
+      border-top: 1px solid rgba(207, 168, 78, 0.26);
       text-align: center;
-      color: var(--cream);
     }
     .qr-frame {
-      width: 148px; height: 148px;
+      width: 144px; height: 144px;
       margin: 12px auto;
       padding: 10px;
-      border-radius: 14px;
+      border-radius: 12px;
       background: var(--cream);
+      border: 1.5px solid var(--gold);
       display: flex; align-items: center; justify-content: center;
     }
 
-    .zafa-foot {
+    .zafa-colophon {
       text-align: center;
-      padding: 26px 16px 38px;
-      background: #100205;
-      font-size: 11px;
-      color: rgba(249, 244, 234, 0.55);
-      letter-spacing: 1px;
+      padding: 22px 16px 34px;
+      background: #110205;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: rgba(248, 243, 232, 0.45);
+      text-transform: uppercase;
     }
-    .zafa-foot b {
-      display: block;
-      margin-top: 4px;
-      font-family: var(--serif);
-      font-size: 15px;
-      letter-spacing: 4px;
+    .zafa-colophon b {
+      display: block; margin-top: 4px;
+      font-family: var(--serif); font-size: 15px; letter-spacing: 5px;
       color: var(--gold);
     }
   </style>
 </head>
 <body>
   <div class="stage-shell">
-    <!-- Desktop top bar -->
-    <div class="topbar">
-      <span class="topbar-brand">ZAFA · GALA RUBÍ</span>
-      <div class="topbar-btns">
-        <button class="pill-ctrl" id="btnAudio" type="button">♪ Música: Off</button>
-        <button class="pill-ctrl" id="btnReplay" type="button">↻ Repetir telón</button>
-      </div>
-    </div>
-
-    <!-- Mobile unobtrusive floating icon controls -->
-    <div class="mobile-fab-bar">
-      <button class="fab-icon" id="fabAudio" type="button" title="Música" aria-label="Música">♪</button>
-      <button class="fab-icon" id="fabReplay" type="button" title="Repetir telón" aria-label="Repetir telón">↻</button>
-    </div>
-
     <div class="phone-viewport">
-      <!-- STAGE 1: REAL VELVET CURTAINS + 60FPS GLITTER PARTICLE PHYSICS -->
+      <!-- Discreet music & replay icons -->
+      <div class="corner-ctrls">
+        <button class="icon-dot" id="btnAudio" type="button" title="Música" aria-label="Música">♪</button>
+        <button class="icon-dot" id="btnReplay" type="button" title="Repetir telón" aria-label="Repetir telón">↻</button>
+      </div>
+
+      <!-- SCENE 1: DENSE RUBY GLITTER + REAL VELVET CURTAINS (PURE EDITORIAL) -->
       <div class="opening-overlay" id="openingOverlay">
         <div class="curtain-panel left"></div>
         <div class="curtain-panel right"></div>
-        <div class="curtain-seam-glow"></div>
-        <canvas id="glitterPhysicsCanvas"></canvas>
-        <div class="opening-copy">
-          <div class="opening-eyebrow">Una invitación se esconde bajo el brillo</div>
-          <h1 class="opening-headline">Desliza el <em>brillo</em><br>para abrir el telón</h1>
-          <p class="opening-hint">Pasa tu dedo sobre la pantalla para dispersar las chispas doradas o toca abajo.</p>
-          <div class="gesture-bar"><div class="gesture-spark"></div></div>
-          <div class="meter-text" id="meterText">Dispersado: 0%</div>
-          <div class="opening-actions">
-            <button class="btn-luxury" id="btnDirectOpen" type="button">Abrir invitación</button>
-            <button class="btn-glass" id="btnBlowMic" type="button">Soplar al micrófono (opcional)</button>
-          </div>
+        <canvas id="glitterCanvas"></canvas>
+        <div class="opening-poetry">
+          <div class="poetry-top">Una invitación se esconde bajo el brillo</div>
+          <h1 class="poetry-main">Desliza sobre<br><em>el brillo</em></h1>
+          <div class="poetry-whisper">Un roce suave es suficiente</div>
+          <div class="poetry-line"><div class="poetry-spark"></div></div>
+          <button class="poetry-tap" id="btnTapOpen" type="button">o toca aquí para abrir el telón</button>
         </div>
       </div>
 
-      <!-- SCROLLABLE EXPERIENCE -->
+      <!-- SCROLLABLE COUTURE INVITATION -->
       <div class="inv-scroll" id="invScroll">
-        <!-- HERO STAGE -->
-        <section class="hero-stage mode-photo" id="heroStage">
+        <!-- SCENE 2: THEATRICAL SPOTLIGHT HERO -->
+        <section class="hero-stage" id="heroStage">
           <div class="hero-bg-img"></div>
-          <video class="hero-video" id="heroVideo" autoplay loop muted playsinline preload="auto" poster="./assets/hero_stage.jpg">
-            <source src="./assets/hero_stage.mp4" type="video/mp4" />
+          <video class="hero-video" id="heroVideo" autoplay loop muted playsinline preload="none">
+            <source src="./assets/hero_stage_dance.mp4" type="video/mp4" />
           </video>
-          <canvas id="danceCanvas"></canvas>
-          <div class="hero-spotlight-pulse"></div>
+          <div class="hero-spot-pulse"></div>
           <div class="hero-vignette"></div>
           <canvas id="ambientMotes"></canvas>
-          <div class="hero-inner-border"></div>
 
           <div class="hero-top">
-            <div class="guest-badge">✦ Para Sofía Mendoza · Mesa 04 · 2 pases</div>
+            <div class="guest-whisper">Para Sofía Mendoza · Mesa 04 · 2 pases</div>
             <div class="hero-kicker">Junto con sus familias</div>
             <h2 class="hero-couple">Valentina <span class="amp">&amp;</span> Mateo</h2>
           </div>
 
           <div class="hero-bottom">
-            <div class="hero-invite-line">Te invitan a celebrar su boda</div>
+            <div class="hero-invite-line">te invitan a celebrar su boda</div>
             <div class="hero-date-ribbon">12 · 06 · 2027</div>
             <div class="hero-place">Hacienda San Rafael · Bogotá</div>
 
-            <div class="cd-grid">
-              <div class="cd-cell"><div class="cd-val" id="cdD">--</div><div class="cd-unit">Días</div></div>
-              <div class="cd-cell"><div class="cd-val" id="cdH">--</div><div class="cd-unit">Horas</div></div>
-              <div class="cd-cell"><div class="cd-val" id="cdM">--</div><div class="cd-unit">Min</div></div>
-              <div class="cd-cell"><div class="cd-val" id="cdS">--</div><div class="cd-unit">Seg</div></div>
+            <div class="cd-inline">
+              <div class="cd-unit-wrap"><div class="cd-val" id="cdD">--</div><div class="cd-lbl">Días</div></div>
+              <div class="cd-unit-wrap"><div class="cd-val" id="cdH">--</div><div class="cd-lbl">Horas</div></div>
+              <div class="cd-unit-wrap"><div class="cd-val" id="cdM">--</div><div class="cd-lbl">Min</div></div>
+              <div class="cd-unit-wrap"><div class="cd-val" id="cdS">--</div><div class="cd-lbl">Seg</div></div>
             </div>
-            <div class="scroll-hint">↓ Desliza hacia abajo ↓</div>
+            <div class="scroll-cue">↓ Desliza ↓</div>
           </div>
         </section>
 
-        <!-- SEAMLESS SILK BAND 1: ENVELOPE + 3D CALENDAR -->
+        <!-- SEAMLESS SILK BAND 1: RED LACE ENVELOPE + REAL MONTH-GRID CALENDAR -->
         <div class="silk-band">
           <section class="band-section" id="envelopeSection">
-            <div class="reveal-el">
-              <div class="kicker">Con todo nuestro cariño</div>
-              <h2 class="heading">Nuestra Carta</h2>
-            </div>
             <div class="env-container">
               <div class="env-scene" id="envScene" style="--open: 0;">
                 <div class="env-back"></div>
                 <div class="env-flap-3d"></div>
                 <div class="env-letter">
-                  <h3>Querida Sofía,</h3>
+                  <h3>Querida familia y amigos,</h3>
                   <p>
-                    Hay noches que se quedan guardadas para siempre en el corazón.
-                    Queremos celebrar el inicio de nuestra vida juntos rodeados de las personas que más amamos.
+                    Hay noches que nacen para quedarse en la memoria para siempre.
+                    Nos llenará el corazón celebrar el comienzo de nuestra historia rodeados de quienes más amamos.
                   </p>
                 </div>
                 <div class="env-body"></div>
                 <div class="env-seal">V&amp;M</div>
               </div>
-              <p class="env-caption" id="envCaption">El sobre se abre suavemente al bajar (o tócalo)</p>
             </div>
           </section>
 
-          <section class="band-section" id="calendarSection" style="padding-top: 12px;">
+          <section class="band-section" id="calendarSection" style="padding-top: 8px;">
             <div class="reveal-el">
               <div class="kicker">Reserva la fecha</div>
               <h2 class="heading">Pasa la página</h2>
-              <p class="lead">Toca para avanzar hasta el gran día y guárdalo en tu calendario.</p>
+              <p class="sub-italic">Toca el calendario para llegar hasta nuestro día</p>
             </div>
-            <div class="cal-stage reveal-el">
-              <div class="cal-book">
-                <div class="cal-spiral"><span></span><span></span></div>
-                <div class="cal-leaf" id="calLeaf">
-                  <div class="cal-month-lbl" id="calMonth">ABRIL 2027</div>
-                  <div class="cal-big-day" id="calDay">12</div>
-                  <div class="cal-detail" id="calDetail">Faltan 2 meses para nuestra gran noche</div>
+
+            <div class="cal-pad-wrap reveal-el">
+              <div class="cal-pad" id="calPad">
+                <div class="cal-rings"><span></span><span></span><span></span></div>
+                <div class="cal-page" id="calPage">
+                  <div class="cal-head">
+                    <span class="cal-month-title" id="calMonthName">Abril</span>
+                    <span class="cal-year">2027</span>
+                  </div>
+                  <div class="cal-weekdays">
+                    <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                  </div>
+                  <div class="cal-days" id="calDaysGrid"></div>
                 </div>
-                <div class="cal-dots" id="calDots">
-                  <i class="on"></i><i></i><i></i>
-                </div>
-                <div class="cal-btns">
-                  <button class="btn-glass" id="btnTurnPage" type="button">Pasar hoja →</button>
-                  <button class="btn-luxury" id="btnIcs" type="button" style="padding: 10px 14px; font-size: 10.5px;">+ Calendario</button>
-                </div>
+                <div class="cal-tap-hint" id="calHint">Toca para pasar la hoja →</div>
               </div>
+            </div>
+
+            <div class="reveal-el" style="text-align: center;">
+              <div class="cal-footer-copy">Sábado, 12 de Junio de 2027</div>
+              <div class="cal-footer-sub">Cóctel de bienvenida a las cinco y media</div>
+              <button class="btn-editorial-gold" id="btnIcs" type="button">Agregar a mi calendario</button>
             </div>
           </section>
         </div>
 
-        <!-- TIMELINE -->
-        <section class="cream-surface" id="timelineSection">
-          <div class="lace-border-top"></div>
+        <!-- SCENE 5: PURE EDITORIAL TIMELINE (IVORY PAPER + GOLD LACE) -->
+        <section class="paper-surface" id="timelineSection">
+          <div class="lace-top"></div>
           <div class="reveal-el">
             <div class="kicker">La velada</div>
-            <h2 class="heading">Itinerario</h2>
-            <p class="lead">Cómo se desarrollará cada momento de nuestra celebración.</p>
+            <h2 class="heading">Cómo transcurrirá la noche</h2>
           </div>
-          <div class="timeline-list">
-            <div class="tl-row reveal-el">
-              <div class="tl-hour">5:30 PM</div>
-              <div class="tl-title">Cóctel de bienvenida</div>
-              <div class="tl-sub">Jardín principal · Check-in rápido con QR Zafa</div>
+
+          <div class="editorial-timeline reveal-el">
+            <div class="et-row">
+              <div class="et-time">5:30 PM</div>
+              <div class="et-dot"></div>
+              <div class="et-event"><strong>Bienvenida</strong><span>Cóctel en el jardín · Check-in QR</span></div>
             </div>
-            <div class="tl-row reveal-el">
-              <div class="tl-hour">6:00 PM</div>
-              <div class="tl-title">Ceremonia</div>
-              <div class="tl-sub">Capilla iluminada con velas</div>
+            <div class="et-row">
+              <div class="et-time">6:00 PM</div>
+              <div class="et-dot"></div>
+              <div class="et-event"><strong>Ceremonia</strong><span>Capilla a la luz de las velas</span></div>
             </div>
-            <div class="tl-row reveal-el">
-              <div class="tl-hour">7:30 PM</div>
-              <div class="tl-title">Cena de gala</div>
-              <div class="tl-sub">Salón Rubí · Brindis oficial</div>
+            <div class="et-row">
+              <div class="et-time">7:30 PM</div>
+              <div class="et-dot"></div>
+              <div class="et-event"><strong>Cena de Gala</strong><span>Salón Rubí · Brindis oficial</span></div>
             </div>
-            <div class="tl-row reveal-el">
-              <div class="tl-hour">9:00 PM</div>
-              <div class="tl-title">Primer baile &amp; Cabina 360</div>
-              <div class="tl-sub">Pista abierta y videos 360 entregados por WhatsApp</div>
+            <div class="et-row">
+              <div class="et-time">9:00 PM</div>
+              <div class="et-dot"></div>
+              <div class="et-event"><strong>Primer Baile</strong><span>Fiesta y Cabina 360 Zafa</span></div>
             </div>
-            <div class="tl-row reveal-el">
-              <div class="tl-hour">11:30 PM</div>
-              <div class="tl-title">Luces de bengala</div>
-              <div class="tl-sub">Cierre mágico bajo las estrellas</div>
+            <div class="et-row">
+              <div class="et-time">11:30 PM</div>
+              <div class="et-dot"></div>
+              <div class="et-event"><strong>Luces de Bengala</strong><span>Despedida bajo las estrellas</span></div>
             </div>
           </div>
-          <div class="lace-border-bottom"></div>
+          <div class="lace-bottom"></div>
         </section>
 
-        <!-- SEAMLESS SILK BAND 2: ARCHED BALLROOM + DRESS CODE -->
+        <!-- SEAMLESS SILK BAND 2: LOCATION + COUTURE DRESS CODE -->
         <div class="silk-band">
           <section class="band-section" id="locationSection">
             <div class="reveal-el">
@@ -1379,103 +1272,155 @@
               <div class="arch-photo"></div>
             </div>
 
-            <div class="venue-panel reveal-el">
-              <div class="venue-name">Hacienda San Rafael</div>
-              <div class="venue-addr">Cra. 57 #133-00 · Bogotá, Colombia</div>
-              <div class="map-btn-row">
-                <a class="btn-luxury" style="text-decoration: none; text-align: center; padding: 11px 12px;" target="_blank" rel="noopener" href="https://maps.google.com/?q=Hacienda+San+Rafael+Bogota">Google Maps</a>
-                <a class="btn-glass" style="text-decoration: none; text-align: center;" target="_blank" rel="noopener" href="https://waze.com/ul?q=Hacienda+San+Rafael+Bogota">Abrir Waze</a>
+            <div class="reveal-el">
+              <div class="venue-title">Hacienda San Rafael</div>
+              <div class="venue-address">Cra. 57 #133-00 · Bogotá, Colombia</div>
+
+              <div class="map-embed-wrap">
+                <iframe
+                  title="Mapa Hacienda San Rafael"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=Hacienda%20San%20Rafael%20Bogota&t=&z=14&ie=UTF8&iwloc=&output=embed">
+                </iframe>
               </div>
-              <div class="info-duo">
-                <div class="info-chip">
-                  <strong>Parqueadero</strong>
-                  <span>Valet parking de cortesía en la entrada principal.</span>
+
+              <div class="venue-links">
+                <a class="btn-editorial-gold" target="_blank" rel="noopener" href="https://maps.google.com/?q=Hacienda+San+Rafael+Bogota">Cómo llegar</a>
+                <a class="btn-editorial-outline" target="_blank" rel="noopener" href="https://waze.com/ul?q=Hacienda+San+Rafael+Bogota">Waze</a>
+              </div>
+
+              <div class="editorial-duo">
+                <div class="ed-col">
+                  <h4>En carro</h4>
+                  <p>Valet parking de cortesía en la entrada principal a partir de las 5:00 PM.</p>
                 </div>
-                <div class="info-chip">
-                  <strong>Hospedaje</strong>
-                  <span>Tarifa especial para invitados en Hotel Boutique 127.</span>
+                <div class="ed-col">
+                  <h4>Hospedaje</h4>
+                  <p>Tarifa preferencial para nuestros invitados en Hotel Boutique 127.</p>
                 </div>
               </div>
             </div>
           </section>
 
-          <section class="band-section" id="dresscodeSection" style="padding-top: 10px;">
+          <section class="band-section" id="dresscodeSection" style="padding-top: 12px;">
             <div class="reveal-el">
               <div class="kicker">Código de vestimenta</div>
-              <h2 class="heading">Cine Clásico</h2>
-              <p class="lead" style="margin-bottom: 10px;">Tonos profundos en terciopelo, satín y destellos dorados que atrapen la luz de las velas.</p>
+              <h2 class="heading">Gala de Cine Clásico</h2>
+              <p class="sub-italic">Piensa en tonos profundos y texturas que atrapen la luz de las velas</p>
             </div>
 
-            <div class="swatches reveal-el" id="swatches">
-              <button class="sw-btn active" type="button" data-tip="Rubí / Borgoña: vestidos largos en satín o terciopelo, o detalles en corbatín y pañuelo.">
-                <span class="sw-circle" style="background: radial-gradient(circle at 30% 30%, #B31B38, #4A0716);"></span>
-                <span class="sw-label">Rubí</span>
+            <div class="fabric-row reveal-el">
+              <div class="fabric-swatch"><div class="fabric-tex tex-satin"></div><span>Satín</span></div>
+              <div class="fabric-swatch"><div class="fabric-tex tex-velvet"></div><span>Terciopelo</span></div>
+              <div class="fabric-swatch"><div class="fabric-tex tex-sequins"></div><span>Lentejuelas</span></div>
+            </div>
+
+            <div class="tone-row reveal-el" id="toneRow">
+              <button class="tone-btn active" type="button" data-note="Borgoña y Rubí: vestidos largos fluidos en satín o terciopelo, o detalles en corbatín.">
+                <span class="tone-dot" style="background: radial-gradient(circle at 30% 30%, #A91734, #4A0716);"></span>
+                <span class="tone-lbl">Rubí</span>
               </button>
-              <button class="sw-btn" type="button" data-tip="Negro gala: esmoquin, traje oscuro o vestido de noche elegante.">
-                <span class="sw-circle" style="background: radial-gradient(circle at 30% 30%, #34343D, #09090B);"></span>
-                <span class="sw-label">Negro</span>
+              <button class="tone-btn" type="button" data-note="Medianoche: azul marino muy profundo o negro etiqueta, atemporal y elegante.">
+                <span class="tone-dot" style="background: radial-gradient(circle at 30% 30%, #242A40, #0A0C16);"></span>
+                <span class="tone-lbl">Medianoche</span>
               </button>
-              <button class="sw-btn" type="button" data-tip="Champagne: seda o gasa en tono cálido luminoso para la recepción nocturna.">
-                <span class="sw-circle" style="background: radial-gradient(circle at 30% 30%, #FAF0D8, #C9B18A);"></span>
-                <span class="sw-label">Champagne</span>
+              <button class="tone-btn" type="button" data-note="Vino / Borgoña: siluetas clásicas de noche con caída suave y joyería dorada.">
+                <span class="tone-dot" style="background: radial-gradient(circle at 30% 30%, #6A1024, #2B040D);"></span>
+                <span class="tone-lbl">Borgoña</span>
               </button>
-              <button class="sw-btn" type="button" data-tip="Oro viejo: joyería cálida, apliques metálicos o lentejuelas sutiles.">
-                <span class="sw-circle" style="background: radial-gradient(circle at 30% 30%, #FBF0CF, #9A7020);"></span>
-                <span class="sw-label">Oro</span>
+              <button class="tone-btn" type="button" data-note="Champagne: seda cálida y luminosa para resaltar en la cena a la luz de las velas.">
+                <span class="tone-dot" style="background: radial-gradient(circle at 30% 30%, #F7EBCE, #C4A97E);"></span>
+                <span class="tone-lbl">Champagne</span>
+              </button>
+              <button class="tone-btn" type="button" data-note="Oro viejo: apliques metálicos, lentejuelas sutiles o accesorios cálidos.">
+                <span class="tone-dot" style="background: radial-gradient(circle at 30% 30%, #FBF1D4, #966D20);"></span>
+                <span class="tone-lbl">Oro</span>
               </button>
             </div>
-            <div class="dress-tip-box reveal-el" id="dressTip">
-              Rubí / Borgoña: vestidos largos en satín o terciopelo, o detalles en corbatín y pañuelo.
+            <div class="tone-note reveal-el" id="toneNote">
+              Borgoña y Rubí: vestidos largos fluidos en satín o terciopelo, o detalles en corbatín.
             </div>
-            <p class="lead reveal-el" style="font-size: 11.5px; margin-bottom: 0;">
-              Por favor evitar: <strong>Blanco y marfil</strong> · Lluvia de sobres · Noche solo para adultos
-            </p>
+
+            <div class="editorial-duo reveal-el">
+              <div class="ed-col">
+                <h4>Para ellas</h4>
+                <p>Vestido largo de gala en satín, terciopelo o gasa en tonos profundos o dorados.</p>
+              </div>
+              <div class="ed-col">
+                <h4>Para ellos</h4>
+                <p>Esmoquin o traje formal oscuro con corbata o corbatín clásico.</p>
+              </div>
+            </div>
+            <div class="avoid-line reveal-el">Por favor evitar: <strong>Blanco y marfil</strong></div>
           </section>
         </div>
 
-        <!-- FULL RSVP + ZAFA QR -->
-        <section class="cream-surface" id="rsvpSection">
-          <div class="lace-border-top"></div>
+        <!-- SCENE 8A: EDITORIAL GIFTS & NOTES (PAPER) -->
+        <section class="paper-surface" id="notesSection">
+          <div class="lace-top"></div>
+          <div class="note-block reveal-el">
+            <div class="kicker">Detalles</div>
+            <h3>Regalos</h3>
+            <p>Tu compañía es nuestro mayor tesoro. Si deseas tener un detalle con nosotros, contaremos con buzón para lluvia de sobres en la recepción.</p>
+          </div>
+          <div class="hairline-divider reveal-el"></div>
+          <div class="note-block reveal-el">
+            <h3>Una noche para adultos</h3>
+            <p>Queremos que disfrutes la velada sin preocupaciones; por eso nuestra celebración será exclusiva para adultos.</p>
+          </div>
+          <div class="hairline-divider reveal-el"></div>
+          <div class="note-block reveal-el">
+            <h3>Ceremonia sin celulares</h3>
+            <p>Te invitamos a vivir el “Sí, acepto” con el corazón y sin pantallas. Luego en la fiesta podrás disfrutar nuestra Cabina 360 Zafa.</p>
+          </div>
+          <div class="lace-bottom"></div>
+        </section>
+
+        <!-- SCENE 8B: DEEP RUBY COUTURE RSVP + ZAFA QR -->
+        <section class="rsvp-ruby" id="rsvpSection">
           <div class="reveal-el">
-            <div class="kicker">Confirma tu asistencia</div>
+            <div class="kicker">Confirmación</div>
             <h2 class="heading">¿Nos acompañas?</h2>
-            <p class="lead">Confirma tu lugar antes del 1 de junio para activar tu pase QR personal.</p>
+            <p class="sub-italic">Por favor confirma antes del 1 de junio de 2027</p>
           </div>
 
-          <div class="rsvp-box reveal-el">
-            <div class="rsvp-choices">
-              <button class="rsvp-opt on" id="optYes" type="button">✓ Sí asisto</button>
-              <button class="rsvp-opt" id="optNo" type="button">✕ No puedo</button>
+          <div class="rsvp-form reveal-el">
+            <div class="rsvp-toggle-row">
+              <button class="rsvp-pill on" id="optYes" type="button">Sí, allí estaré</button>
+              <button class="rsvp-pill" id="optNo" type="button">No podré asistir</button>
             </div>
-            <div class="inp-group">
-              <label for="selPasses">Pases confirmados (cupo asignado: 2)</label>
+
+            <div class="ed-field">
+              <label for="selPasses">Pases confirmados (cupo: 2)</label>
               <select id="selPasses">
                 <option value="2">2 personas (Sofía + 1 acompañante)</option>
                 <option value="1">1 persona (Solo Sofía)</option>
               </select>
             </div>
-            <div class="inp-group">
-              <label for="inpAllergy">Alergias o restricciones alimentarias</label>
-              <input id="inpAllergy" type="text" placeholder="Ej. Sin gluten, vegetariana, ninguna..." />
+            <div class="ed-field">
+              <label for="inpAllergy">Alergias o restricciones</label>
+              <input id="inpAllergy" type="text" placeholder="Sin gluten, vegetariana, ninguna..." />
             </div>
-            <div class="inp-group">
-              <label for="inpSong">Canción sugerida para la fiesta (Playlist Zafa)</label>
-              <input id="inpSong" type="text" placeholder="Ej. Vivir Mi Vida - Marc Anthony" />
+            <div class="ed-field">
+              <label for="inpSong">Canción que no puede faltar</label>
+              <input id="inpSong" type="text" placeholder="Se agregará a la playlist Zafa..." />
             </div>
-            <button class="btn-submit-rsvp" id="btnConfirm" type="button">Guardar confirmación</button>
-            <button class="btn-wa-rsvp" id="btnWa" type="button">Confirmar también por WhatsApp</button>
-            <div class="rsvp-toast" id="rsvpToast"></div>
+
+            <button class="rsvp-submit-btn" id="btnConfirm" type="button">Enviar mi confirmación</button>
+            <button class="rsvp-wa-btn" id="btnWa" type="button">Confirmar también por WhatsApp</button>
+            <div class="rsvp-msg" id="rsvpMsg"></div>
           </div>
 
-          <div class="zafa-qr-card reveal-el">
-            <div class="kicker" style="color: var(--gold-light); margin-bottom: 4px;">Tu pase digital Zafa</div>
-            <div class="qr-frame"><canvas id="qrOut" width="128" height="128"></canvas></div>
-            <div style="font-size: 11.5px; color: var(--gold-pale);" id="qrLabel">Sofía Mendoza · Mesa 04 · 2 pases</div>
-            <div style="font-size: 10.5px; opacity: 0.7; margin-top: 4px;">Preséntalo en la entrada para Check-in instantáneo</div>
+          <div class="qr-section reveal-el">
+            <div class="kicker" style="margin-bottom: 4px;">Pase Personal Zafa</div>
+            <div class="qr-frame"><canvas id="qrOut" width="124" height="124"></canvas></div>
+            <div style="font-family: var(--serif); font-size: 16px; color: var(--gold-pale);" id="qrLabel">Sofía Mendoza · Mesa 04 · 2 pases</div>
+            <div style="font-size: 10.5px; opacity: 0.68; margin-top: 3px;">Preséntalo en la entrada para Check-in rápido</div>
           </div>
         </section>
 
-        <footer class="zafa-foot">
+        <footer class="zafa-colophon">
           Invitación interactiva creada con
           <b>ZAFA</b>
         </footer>
@@ -1485,13 +1430,12 @@
 
   <script>
     // =====================================================
-    // 1. 60FPS GLITTER PARTICLE PHYSICS + REAL VELVET CURTAIN OPEN
+    // 1. DENSE RUBY GLITTER PHYSICS + VELVET CURTAINS
     // =====================================================
     const openingOverlay = document.getElementById('openingOverlay');
     const heroStage = document.getElementById('heroStage');
-    const gCanvas = document.getElementById('glitterPhysicsCanvas');
+    const gCanvas = document.getElementById('glitterCanvas');
     const gCtx = gCanvas.getContext('2d');
-    const meterText = document.getElementById('meterText');
 
     let particles = [];
     let pointerActive = false;
@@ -1499,7 +1443,7 @@
     let isOpened = false;
     let glitterAnimId = null;
 
-    function createGlitterParticles() {
+    function initGlitter() {
       const rect = openingOverlay.getBoundingClientRect();
       const w = Math.max(320, Math.floor(rect.width));
       const h = Math.max(560, Math.floor(rect.height));
@@ -1507,15 +1451,13 @@
       gCanvas.height = h;
 
       particles = [];
-      const count = 900;
-      const colors = ['#D4AE53', '#FBF0CF', '#C9184A', '#FF4D6D', '#8A112A', '#FFD166', '#FFFFFF'];
-      for (let i = 0; i < count; i++) {
+      const colors = ['#D4AE53', '#FBF1D4', '#C9184A', '#FF4D6D', '#8A112A', '#FFD166', '#FFFFFF'];
+      for (let i = 0; i < 1100; i++) {
         particles.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: 0,
-          vy: 0,
-          size: Math.random() * 2.6 + 0.85,
+          vx: 0, vy: 0,
+          size: Math.random() * 2.5 + 0.8,
           color: colors[Math.floor(Math.random() * colors.length)],
           phase: Math.random() * Math.PI * 2,
           speed: Math.random() * 0.06 + 0.02,
@@ -1524,85 +1466,73 @@
         });
       }
       isOpened = false;
-      meterText.textContent = 'Dispersado: 0%';
     }
 
-    function disturbAt(clientX, clientY, radius = 64, force = 11) {
+    function scatterGlitter(clientX, clientY, radius = 70, force = 12) {
       if (isOpened) return;
       const rect = gCanvas.getBoundingClientRect();
       const px = ((clientX - rect.left) / rect.width) * gCanvas.width;
       const py = ((clientY - rect.top) / rect.height) * gCanvas.height;
-
-      const dxMove = lastPtr ? px - lastPtr.x : 0;
-      const dyMove = lastPtr ? py - lastPtr.y : 0;
+      const dxM = lastPtr ? px - lastPtr.x : 0;
+      const dyM = lastPtr ? py - lastPtr.y : 0;
       lastPtr = { x: px, y: py };
 
       let blownCount = 0;
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         if (p.blown) { blownCount++; continue; }
-        const dx = p.x - px;
-        const dy = p.y - py;
+        const dx = p.x - px, dy = p.y - py;
         const dist = Math.hypot(dx, dy);
         if (dist < radius) {
-          const angle = Math.atan2(dy, dx);
+          const a = Math.atan2(dy, dx);
           const push = (1 - dist / radius) * force + Math.random() * 4;
-          p.vx = Math.cos(angle) * push + dxMove * 0.22;
-          p.vy = Math.sin(angle) * push + dyMove * 0.22 - 1.5;
+          p.vx = Math.cos(a) * push + dxM * 0.22;
+          p.vy = Math.sin(a) * push + dyM * 0.22 - 1.5;
           p.blown = true;
           blownCount++;
         }
       }
-      const pct = Math.min(100, Math.round((blownCount / (particles.length * 0.45)) * 100));
-      meterText.textContent = `Dispersado: ${pct}%`;
-      if (pct >= 100) triggerCurtains();
+      if (blownCount >= particles.length * 0.28) openCurtains();
     }
 
-    function renderGlitterLoop() {
+    function renderGlitter() {
       if (openingOverlay.classList.contains('finished')) return;
-      const w = gCanvas.width;
-      const h = gCanvas.height;
+      const w = gCanvas.width, h = gCanvas.height;
       gCtx.clearRect(0, 0, w, h);
 
-      const remaining = particles.filter(p => !p.blown).length / Math.max(1, particles.length);
-      gCtx.fillStyle = `rgba(38, 4, 12, ${0.38 * remaining})`;
+      const rem = particles.filter(p => !p.blown).length / Math.max(1, particles.length);
+      gCtx.fillStyle = `rgba(38, 4, 12, ${0.46 * rem})`;
       gCtx.fillRect(0, 0, w, h);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.phase += p.speed;
-        const twinkle = 0.45 + 0.55 * Math.sin(p.phase);
-
+        const tw = 0.42 + 0.58 * Math.sin(p.phase);
         if (p.blown) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vx *= 0.96;
-          p.vy += 0.16;
-          p.alpha *= 0.94;
+          p.x += p.vx; p.y += p.vy;
+          p.vx *= 0.96; p.vy += 0.16; p.alpha *= 0.94;
         }
         if (p.alpha < 0.03) continue;
-
-        gCtx.globalAlpha = p.alpha * twinkle;
+        gCtx.globalAlpha = p.alpha * tw;
         gCtx.fillStyle = p.color;
         gCtx.beginPath();
         gCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         gCtx.fill();
 
-        if (p.size > 2.4 && twinkle > 0.88) {
+        if (p.size > 2.3 && tw > 0.88) {
           gCtx.fillStyle = '#FFFFFF';
           gCtx.fillRect(p.x - 4, p.y - 0.5, 8, 1);
           gCtx.fillRect(p.x - 0.5, p.y - 4, 1, 8);
         }
       }
       gCtx.globalAlpha = 1;
-      glitterAnimId = requestAnimationFrame(renderGlitterLoop);
+      glitterAnimId = requestAnimationFrame(renderGlitter);
     }
 
-    function triggerCurtains() {
+    function openCurtains() {
       if (isOpened) return;
       isOpened = true;
-      const cx = gCanvas.width / 2;
-      const cy = gCanvas.height / 2;
+      const cx = gCanvas.width / 2, cy = gCanvas.height / 2;
       particles.forEach((p) => {
         if (!p.blown) {
           const a = Math.atan2(p.y - cy, p.x - cx);
@@ -1616,134 +1546,86 @@
       setTimeout(() => {
         openingOverlay.classList.add('finished');
         if (glitterAnimId) cancelAnimationFrame(glitterAnimId);
-      }, 1900);
-    }
-
-    function replayOpening() {
-      document.getElementById('invScroll').scrollTo({ top: 0, behavior: 'instant' });
-      openingOverlay.classList.remove('finished', 'parting');
-      heroStage.classList.remove('active');
-      createGlitterParticles();
-      if (glitterAnimId) cancelAnimationFrame(glitterAnimId);
-      glitterAnimId = requestAnimationFrame(renderGlitterLoop);
+      }, 2000);
     }
 
     gCanvas.addEventListener('pointerdown', (e) => {
-      pointerActive = true;
-      lastPtr = null;
-      disturbAt(e.clientX, e.clientY, 72, 13);
+      pointerActive = true; lastPtr = null;
+      scatterGlitter(e.clientX, e.clientY, 76, 13);
     });
     gCanvas.addEventListener('pointermove', (e) => {
       if (!pointerActive) return;
-      disturbAt(e.clientX, e.clientY, 68, 12);
+      scatterGlitter(e.clientX, e.clientY, 72, 12);
     });
     window.addEventListener('pointerup', () => { pointerActive = false; lastPtr = null; });
+    document.getElementById('btnTapOpen').addEventListener('click', openCurtains);
 
-    document.getElementById('btnDirectOpen').addEventListener('click', triggerCurtains);
-    document.getElementById('btnReplay').addEventListener('click', replayOpening);
-    document.getElementById('fabReplay').addEventListener('click', replayOpening);
+    document.getElementById('btnReplay').addEventListener('click', () => {
+      document.getElementById('invScroll').scrollTo({ top: 0, behavior: 'instant' });
+      openingOverlay.classList.remove('finished', 'parting');
+      heroStage.classList.remove('active');
+      initGlitter();
+      if (glitterAnimId) cancelAnimationFrame(glitterAnimId);
+      glitterAnimId = requestAnimationFrame(renderGlitter);
+    });
 
-    document.getElementById('btnBlowMic').addEventListener('click', async () => {
-      const btn = document.getElementById('btnBlowMic');
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        btn.textContent = 'Usa tu dedo para deslizar el brillo';
-        return;
-      }
-      try {
-        btn.textContent = 'Sopla suavemente ahora...';
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const src = ctx.createMediaStreamSource(stream);
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 256;
-        src.connect(analyser);
-        const data = new Uint8Array(analyser.frequencyBinCount);
-        const listen = () => {
-          if (isOpened) {
-            stream.getTracks().forEach(t => t.stop());
-            ctx.close();
-            return;
-          }
-          analyser.getByteFrequencyData(data);
-          const avg = data.reduce((a, b) => a + b, 0) / data.length;
-          if (avg > 40) {
-            stream.getTracks().forEach(t => t.stop());
-            ctx.close();
-            triggerCurtains();
-          } else {
-            requestAnimationFrame(listen);
-          }
-        };
-        listen();
-      } catch {
-        btn.textContent = 'Permiso denegado — desliza el brillo';
-      }
+    // Optional future hero_stage_dance.mp4 auto-upgrade if present
+    const heroVideo = document.getElementById('heroVideo');
+    heroVideo.addEventListener('canplay', () => {
+      heroVideo.classList.add('ready');
+      heroVideo.play().catch(() => {});
     });
 
     // =====================================================
-    // 2. FLOATING GOLDEN DUST MOTES OVER HERO SPOTLIGHT
+    // 2. FLOATING GOLDEN DUST MOTES OVER SPOTLIGHT
     // =====================================================
     const mCanvas = document.getElementById('ambientMotes');
     const mCtx = mCanvas.getContext('2d');
     let motes = [];
-
     function initMotes() {
       const r = heroStage.getBoundingClientRect();
       mCanvas.width = Math.max(320, Math.floor(r.width));
       mCanvas.height = Math.max(700, Math.floor(r.height));
-      motes = Array.from({ length: 42 }, () => ({
+      motes = Array.from({ length: 44 }, () => ({
         x: mCanvas.width * (0.2 + Math.random() * 0.6),
         y: Math.random() * mCanvas.height,
-        r: Math.random() * 1.8 + 0.6,
-        vy: -(Math.random() * 0.25 + 0.08),
-        vx: (Math.random() - 0.5) * 0.2,
+        r: Math.random() * 1.7 + 0.5,
+        vy: -(Math.random() * 0.24 + 0.08),
+        vx: (Math.random() - 0.5) * 0.18,
         a: Math.random() * 0.65 + 0.15,
         p: Math.random() * Math.PI * 2
       }));
     }
-
     function animateMotes() {
       mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
       for (const m of motes) {
-        m.y += m.vy;
-        m.x += m.vx + Math.sin(m.p) * 0.12;
-        m.p += 0.02;
+        m.y += m.vy; m.x += m.vx + Math.sin(m.p) * 0.1; m.p += 0.02;
         if (m.y < -10) { m.y = mCanvas.height + 10; m.x = mCanvas.width * (0.2 + Math.random() * 0.6); }
         mCtx.globalAlpha = m.a * (0.5 + 0.5 * Math.sin(m.p * 2));
-        mCtx.fillStyle = '#FBF0CF';
-        mCtx.beginPath();
-        mCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        mCtx.fill();
+        mCtx.fillStyle = '#FBF1D4';
+        mCtx.beginPath(); mCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2); mCtx.fill();
       }
       mCtx.globalAlpha = 1;
       requestAnimationFrame(animateMotes);
     }
 
     // =====================================================
-    // 3. AMBIENT ROMANTIC PIANO-PAD SYNTH TOGGLE
+    // 3. SOFT AMBIENT MUSIC TOGGLE
     // =====================================================
-    let audioOn = false;
-    let audioCtx = null;
-    let audioTimer = null;
+    let audioOn = false, audioCtx = null, audioTimer = null;
     const btnAudio = document.getElementById('btnAudio');
-    const fabAudio = document.getElementById('fabAudio');
-
-    function playSoftTone(ctx, freq, t, dur) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.03, t + 0.5);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + dur);
+    function playTone(ctx, f, t, d) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.028, t + 0.5);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + d);
     }
-
-    function toggleAudio() {
+    btnAudio.addEventListener('click', () => {
       audioOn = !audioOn;
+      btnAudio.classList.toggle('active', audioOn);
       if (audioOn) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const prog = [
@@ -1756,56 +1638,41 @@
         const tick = () => {
           if (!audioOn || !audioCtx) return;
           const now = audioCtx.currentTime;
-          prog[k % prog.length].forEach((f, idx) => playSoftTone(audioCtx, f, now + idx * 0.14, 3.1));
+          prog[k % prog.length].forEach((f, i) => playTone(audioCtx, f, now + i * 0.14, 3.1));
           k++;
         };
         tick();
         audioTimer = setInterval(tick, 3200);
-        btnAudio.textContent = '♪ Música: On';
-        fabAudio.style.background = 'rgba(212, 174, 83, 0.35)';
       } else {
         clearInterval(audioTimer);
         if (audioCtx) { audioCtx.close(); audioCtx = null; }
-        btnAudio.textContent = '♪ Música: Off';
-        fabAudio.style.background = 'rgba(18, 4, 8, 0.72)';
       }
-    }
-    btnAudio.addEventListener('click', toggleAudio);
-    fabAudio.addEventListener('click', toggleAudio);
+    });
 
     // =====================================================
-    // 4. SCROLL-DRIVEN ENVELOPE (WITH PROPER FLAP Z-INDEX!)
+    // 4. SCROLL-DRIVEN ENVELOPE + REVEALS
     // =====================================================
     const invScroll = document.getElementById('invScroll');
     const envSection = document.getElementById('envelopeSection');
     const envScene = document.getElementById('envScene');
-    let envManualOverride = null;
+    let envManual = null;
 
-    function applyEnvelopeProgress(progress) {
-      envScene.style.setProperty('--open', progress.toFixed(3));
-      envScene.classList.toggle('flap-behind', progress > 0.35);
+    function setEnv(p) {
+      envScene.style.setProperty('--open', p.toFixed(3));
+      envScene.classList.toggle('flap-behind', p > 0.35);
     }
-
-    function updateScrollEnvelope() {
-      if (envManualOverride !== null) {
-        applyEnvelopeProgress(envManualOverride);
-        return;
-      }
-      const viewRect = invScroll.getBoundingClientRect();
-      const secRect = envSection.getBoundingClientRect();
-      const rel = (viewRect.bottom - secRect.top - 120) / (viewRect.height * 0.48);
-      const progress = Math.max(0, Math.min(1, rel));
-      applyEnvelopeProgress(progress);
+    function updateEnv() {
+      if (envManual !== null) { setEnv(envManual); return; }
+      const vr = invScroll.getBoundingClientRect();
+      const sr = envSection.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (vr.bottom - sr.top - 120) / (vr.height * 0.46)));
+      setEnv(p);
     }
-
-    invScroll.addEventListener('scroll', () => {
-      requestAnimationFrame(updateScrollEnvelope);
-    }, { passive: true });
-
+    invScroll.addEventListener('scroll', () => requestAnimationFrame(updateEnv), { passive: true });
     envScene.addEventListener('click', () => {
-      const current = parseFloat(envScene.style.getPropertyValue('--open') || '0');
-      envManualOverride = current > 0.5 ? 0 : 1;
-      updateScrollEnvelope();
+      const c = parseFloat(envScene.style.getPropertyValue('--open') || '0');
+      envManual = c > 0.5 ? 0 : 1;
+      updateEnv();
     });
 
     const revObs = new IntersectionObserver((entries) => {
@@ -1814,73 +1681,81 @@
     document.querySelectorAll('.reveal-el').forEach(el => revObs.observe(el));
 
     // =====================================================
-    // 5. LIVE COUNTDOWN (JUNE 12, 2027) + 3D FLIP CALENDAR + REAL .ICS
+    // 5. LIVE COUNTDOWN + REAL FULL-MONTH 3D FLIP CALENDAR
     // =====================================================
-    const EVENT_TARGET = new Date('2027-06-12T17:30:00');
-    function tickCountdown() {
-      const now = new Date();
-      const diff = Math.max(0, EVENT_TARGET - now);
+    const TARGET_DATE = new Date('2027-06-12T17:30:00');
+    function tickCd() {
+      const diff = Math.max(0, TARGET_DATE - new Date());
       document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
       document.getElementById('cdH').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
       document.getElementById('cdM').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
       document.getElementById('cdS').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
     }
-    tickCountdown();
-    setInterval(tickCountdown, 1000);
+    tickCd();
+    setInterval(tickCd, 1000);
 
-    const months = [
-      { m: 'ABRIL 2027', d: '12', t: 'Faltan 2 meses para nuestra gran noche' },
-      { m: 'MAYO 2027', d: '12', t: 'Último mes · Prepara tu mejor gala' },
-      { m: 'JUNIO 2027', d: '12', t: 'Sábado · 5:30 PM · Hacienda San Rafael' },
+    // 2027 real weekday offsets (Mon=0 ... Sun=6):
+    // April 1, 2027 = Thursday (3), 30 days
+    // May 1, 2027 = Saturday (5), 31 days
+    // June 1, 2027 = Tuesday (1), 30 days, Wedding Day = 12 (Saturday)
+    const calMonths = [
+      { name: 'Abril', offset: 3, days: 30, highlight: null, hint: 'Toca para pasar a Mayo →' },
+      { name: 'Mayo', offset: 5, days: 31, highlight: null, hint: 'Toca para llegar a nuestro día →' },
+      { name: 'Junio', offset: 1, days: 30, highlight: 12, hint: '✦ Sábado 12 de Junio · Nuestro día ✦' },
     ];
-    let mIdx = 0;
-    const calLeaf = document.getElementById('calLeaf');
-    const calDots = document.querySelectorAll('#calDots i');
+    let calIdx = 0;
+    const calPage = document.getElementById('calPage');
+    const calMonthName = document.getElementById('calMonthName');
+    const calDaysGrid = document.getElementById('calDaysGrid');
+    const calHint = document.getElementById('calHint');
 
-    document.getElementById('btnTurnPage').addEventListener('click', () => {
-      calLeaf.classList.add('turning');
+    function renderMonth(idx) {
+      const m = calMonths[idx];
+      calMonthName.textContent = m.name;
+      calHint.textContent = m.hint;
+      let html = '';
+      for (let i = 0; i < m.offset; i++) html += '<span></span>';
+      for (let d = 1; d <= m.days; d++) {
+        const cls = d === m.highlight ? ' class="wedding-day"' : '';
+        html += `<span${cls}>${d}</span>`;
+      }
+      calDaysGrid.innerHTML = html;
+    }
+    renderMonth(0);
+
+    document.getElementById('calPad').addEventListener('click', () => {
+      calPage.classList.add('flipping');
       setTimeout(() => {
-        mIdx = (mIdx + 1) % months.length;
-        const item = months[mIdx];
-        document.getElementById('calMonth').textContent = item.m;
-        document.getElementById('calDay').textContent = item.d;
-        document.getElementById('calDetail').textContent = item.t;
-        calDots.forEach((dot, i) => dot.classList.toggle('on', i === mIdx));
-        calLeaf.classList.remove('turning');
-      }, 260);
+        calIdx = (calIdx + 1) % calMonths.length;
+        renderMonth(calIdx);
+        calPage.classList.remove('flipping');
+      }, 240);
     });
 
     document.getElementById('btnIcs').addEventListener('click', () => {
       const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//ZAFA//Gala Rubi v2//ES',
-        'BEGIN:VEVENT',
-        'DTSTART:20270612T223000Z',
-        'DTEND:20270613T050000Z',
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ZAFA//Gala Rubi//ES',
+        'BEGIN:VEVENT', 'DTSTART:20270612T223000Z', 'DTEND:20270613T050000Z',
         'SUMMARY:Boda Valentina & Mateo',
-        'DESCRIPTION:Invitación digital interactiva ZAFA. Presenta tu pase QR en la entrada.',
+        'DESCRIPTION:Invitación digital ZAFA. Presenta tu pase QR en la entrada.',
         'LOCATION:Hacienda San Rafael, Bogotá',
-        'END:VEVENT',
-        'END:VCALENDAR'
+        'END:VEVENT', 'END:VCALENDAR'
       ].join('\r\n');
       const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       const u = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = u;
-      a.download = 'Boda-Valentina-y-Mateo.ics';
-      a.click();
+      a.href = u; a.download = 'Boda-Valentina-y-Mateo.ics'; a.click();
       URL.revokeObjectURL(u);
     });
 
     // =====================================================
-    // 6. DRESS CODE SWATCHES + FULL RSVP + QR
+    // 6. DRESS CODE TONES + RSVP + ZAFA QR
     // =====================================================
-    document.querySelectorAll('.sw-btn').forEach((btn) => {
+    document.querySelectorAll('.tone-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        document.getElementById('dressTip').textContent = btn.dataset.tip;
+        document.getElementById('toneNote').textContent = btn.dataset.note;
       });
     });
 
@@ -1890,7 +1765,7 @@
     const selPasses = document.getElementById('selPasses');
     const inpAllergy = document.getElementById('inpAllergy');
     const inpSong = document.getElementById('inpSong');
-    const rsvpToast = document.getElementById('rsvpToast');
+    const rsvpMsg = document.getElementById('rsvpMsg');
     const qrLabel = document.getElementById('qrLabel');
 
     function setOpt(v) {
@@ -1905,15 +1780,11 @@
     function drawQR(seed) {
       const c = document.getElementById('qrOut');
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#F9F4EA';
+      ctx.fillStyle = '#F8F3E8';
       ctx.fillRect(0, 0, c.width, c.height);
-      const n = 21;
-      const cell = Math.floor(c.width / n);
+      const n = 21, cell = Math.floor(c.width / n);
       let h = 2166136261;
-      for (let i = 0; i < seed.length; i++) {
-        h ^= seed.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
+      for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
       const finder = (x, y) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
       ctx.fillStyle = '#140206';
       for (let y = 0; y < n; y++) {
@@ -1936,16 +1807,15 @@
       const p = rsvpVal === 'yes' ? selPasses.value : '0';
       const al = inpAllergy.value.trim() || 'Ninguna';
       const sg = inpSong.value.trim();
-      rsvpToast.textContent = rsvpVal === 'yes'
-        ? `¡Listo! Confirmaste ${p} pase(s).${sg ? ` "${sg}" se sumó a la playlist Zafa.` : ''}`
-        : 'Gracias por avisarnos. Te tendremos presente en nuestra noche.';
-      rsvpToast.classList.add('show');
+      rsvpMsg.textContent = rsvpVal === 'yes'
+        ? `¡Gracias, Sofía! Confirmaste ${p} pase(s).${sg ? ` "${sg}" se sumó a la playlist Zafa.` : ''}`
+        : 'Gracias por avisarnos. Te llevaremos en el corazón esa noche.';
+      rsvpMsg.classList.add('show');
       qrLabel.textContent = rsvpVal === 'yes'
-        ? `Sofía Mendoza · Mesa 04 · ${p} pase(s) · CONFIRMADO`
+        ? `Sofía Mendoza · Mesa 04 · ${p} pase(s) · Confirmado`
         : 'Sofía Mendoza · Asistencia declinada';
-      drawQR(`ZAFA-V2|VM2027|SOFIA|${rsvpVal}|${p}|${al}`);
+      drawQR(`ZAFA-V3|VM2027|SOFIA|${rsvpVal}|${p}|${al}`);
     }
-
     document.getElementById('btnConfirm').addEventListener('click', saveConfirmation);
     document.getElementById('btnWa').addEventListener('click', () => {
       saveConfirmation();
@@ -1958,33 +1828,15 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
 
-    // =====================================================
-    // 7. REAL DANCING COUPLE VIDEO LOOP (WITH AUTOMATIC FALLBACK)
-    // =====================================================
-    const heroVideo = document.getElementById('heroVideo');
-    function ensureHeroVideoPlays() {
-      if (!heroVideo) return;
-      heroVideo.muted = true;
-      heroVideo.play().then(() => {
-        heroVideo.classList.add('ready');
-      }).catch(() => {});
-    }
-    heroVideo.addEventListener('loadeddata', ensureHeroVideoPlays);
-    heroVideo.addEventListener('canplay', ensureHeroVideoPlays);
-    document.getElementById('btnDirectOpen').addEventListener('click', ensureHeroVideoPlays);
-    gCanvas.addEventListener('pointerdown', ensureHeroVideoPlays, { once: true });
-
-    // Boot
     window.addEventListener('load', () => {
-      createGlitterParticles();
-      glitterAnimId = requestAnimationFrame(renderGlitterLoop);
+      initGlitter();
+      glitterAnimId = requestAnimationFrame(renderGlitter);
       initMotes();
       animateMotes();
-      ensureHeroVideoPlays();
-      drawQR('ZAFA-V2|VM2027|SOFIA|INIT');
+      drawQR('ZAFA-V3|VM2027|SOFIA|INIT');
     });
     window.addEventListener('resize', () => {
-      if (!isOpened) createGlitterParticles();
+      if (!isOpened) initGlitter();
       initMotes();
     });
   </script>
