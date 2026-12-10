@@ -418,17 +418,18 @@
       50%      { opacity: 0.95; transform: scale(1.05); }
     }
 
-    /* Real MP4 loop video layer (Option 1 with real video) */
+    /* Real MP4 loop video layer (cinematic warm ruby-gold grade) */
     .hero-video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 42%;
       z-index: 0;
       opacity: 0;
-      transition: opacity 0.6s ease;
+      filter: sepia(0.16) saturate(1.12) contrast(1.06) brightness(0.86);
+      transition: opacity 0.7s ease;
     }
     .hero-video.ready { opacity: 1; }
 
@@ -1216,16 +1217,6 @@
       </div>
     </div>
 
-    <!-- Compare Hero Dance Modes (Option 1 vs Option 2) -->
-    <div class="mode-switcher">
-      <button class="mode-pill active" id="modePhotoBtn" type="button">1. Foto / Video + Vals</button>
-      <button class="mode-pill" id="modeDanceBtn" type="button">2. Baile Animado (60fps)</button>
-      <label class="mode-pill" style="cursor: pointer;">
-        + Probar .mp4
-        <input id="videoFileInput" type="file" accept="video/mp4,video/webm" style="display: none;" />
-      </label>
-    </div>
-
     <!-- Mobile unobtrusive floating icon controls -->
     <div class="mobile-fab-bar">
       <button class="fab-icon" id="fabAudio" type="button" title="Música" aria-label="Música">♪</button>
@@ -1257,7 +1248,7 @@
         <!-- HERO STAGE -->
         <section class="hero-stage mode-photo" id="heroStage">
           <div class="hero-bg-img"></div>
-          <video class="hero-video" id="heroVideo" autoplay loop muted playsinline>
+          <video class="hero-video" id="heroVideo" autoplay loop muted playsinline preload="auto" poster="./assets/hero_stage.jpg">
             <source src="./assets/hero_stage.mp4" type="video/mp4" />
           </video>
           <canvas id="danceCanvas"></canvas>
@@ -1968,198 +1959,20 @@
     });
 
     // =====================================================
-    // 7. HERO DANCE MODES (OPTION 1: PHOTO/VIDEO WALTZ vs OPTION 2: 60FPS ANIMATED DANCING COUPLE)
+    // 7. REAL DANCING COUPLE VIDEO LOOP (WITH AUTOMATIC FALLBACK)
     // =====================================================
     const heroVideo = document.getElementById('heroVideo');
-    const modePhotoBtn = document.getElementById('modePhotoBtn');
-    const modeDanceBtn = document.getElementById('modeDanceBtn');
-    const videoFileInput = document.getElementById('videoFileInput');
-    const danceCanvas = document.getElementById('danceCanvas');
-    const dCtx = danceCanvas.getContext('2d');
-    let heroMode = 'photo';
-    let danceTime = 0;
-
-    // Auto-enable real video if ./assets/hero_stage.mp4 exists
-    heroVideo.addEventListener('canplay', () => {
-      heroVideo.classList.add('ready');
-      heroVideo.play().catch(() => {});
-    });
-
-    // Allow instant live test of any local .mp4 clip
-    videoFileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      heroVideo.src = url;
-      heroVideo.load();
-      heroVideo.play().catch(() => {});
-      heroVideo.classList.add('ready');
-      setHeroMode('photo');
-    });
-
-    function setHeroMode(mode) {
-      heroMode = mode;
-      heroStage.classList.toggle('mode-photo', mode === 'photo');
-      heroStage.classList.toggle('mode-illustrated', mode === 'illustrated');
-      modePhotoBtn.classList.toggle('active', mode === 'photo');
-      modeDanceBtn.classList.toggle('active', mode === 'illustrated');
+    function ensureHeroVideoPlays() {
+      if (!heroVideo) return;
+      heroVideo.muted = true;
+      heroVideo.play().then(() => {
+        heroVideo.classList.add('ready');
+      }).catch(() => {});
     }
-    modePhotoBtn.addEventListener('click', () => setHeroMode('photo'));
-    modeDanceBtn.addEventListener('click', () => setHeroMode('illustrated'));
-
-    function resizeDanceCanvas() {
-      const r = heroStage.getBoundingClientRect();
-      danceCanvas.width = Math.max(320, Math.floor(r.width));
-      danceCanvas.height = Math.max(700, Math.floor(r.height));
-    }
-
-    // Old-Hollywood 60fps animated waltzing couple on circular wooden spotlight stage
-    function renderDanceLoop() {
-      if (heroMode === 'illustrated') {
-        const w = danceCanvas.width;
-        const h = danceCanvas.height;
-        danceTime += 0.022;
-
-        // 1. Deep velvet ruby-black theater backdrop
-        const bg = dCtx.createRadialGradient(w * 0.5, h * 0.44, 20, w * 0.5, h * 0.48, h * 0.62);
-        bg.addColorStop(0, '#3D0E17');
-        bg.addColorStop(0.45, '#1D050A');
-        bg.addColorStop(1, '#0F0205');
-        dCtx.fillStyle = bg;
-        dCtx.fillRect(0, 0, w, h);
-
-        // 2. Volumetric golden spotlight cone from above
-        const swayX = Math.sin(danceTime) * 14;
-        const cone = dCtx.createLinearGradient(w * 0.5, 0, w * 0.5 + swayX * 0.3, h * 0.68);
-        cone.addColorStop(0, 'rgba(250, 236, 194, 0.34)');
-        cone.addColorStop(0.55, 'rgba(212, 174, 83, 0.14)');
-        cone.addColorStop(1, 'rgba(212, 174, 83, 0.02)');
-        dCtx.fillStyle = cone;
-        dCtx.beginPath();
-        dCtx.moveTo(w * 0.43, 0);
-        dCtx.lineTo(w * 0.57, 0);
-        dCtx.lineTo(w * 0.86 + swayX * 0.35, h * 0.69);
-        dCtx.lineTo(w * 0.14 + swayX * 0.35, h * 0.69);
-        dCtx.closePath();
-        dCtx.fill();
-
-        // 3. Circular illuminated wooden theater stage
-        const stageY = h * 0.66;
-        const stageRx = w * 0.46;
-        const stageRy = 52;
-        const stageGrad = dCtx.createRadialGradient(w * 0.5 + swayX * 0.5, stageY - 8, 12, w * 0.5, stageY, stageRx);
-        stageGrad.addColorStop(0, '#7D4E2A');
-        stageGrad.addColorStop(0.48, '#462516');
-        stageGrad.addColorStop(0.85, '#240E0B');
-        stageGrad.addColorStop(1, '#120306');
-        dCtx.fillStyle = stageGrad;
-        dCtx.beginPath();
-        dCtx.ellipse(w * 0.5, stageY, stageRx, stageRy, 0, 0, Math.PI * 2);
-        dCtx.fill();
-
-        // Stage rim highlight
-        dCtx.strokeStyle = 'rgba(243, 223, 158, 0.25)';
-        dCtx.lineWidth = 1.5;
-        dCtx.beginPath();
-        dCtx.ellipse(w * 0.5, stageY, stageRx, stageRy, 0, 0, Math.PI * 2);
-        dCtx.stroke();
-
-        // 4. Waltzing Couple (smooth 3D turn illusion + flowing satin dress)
-        const cx = w * 0.5 + swayX;
-        const cy = stageY - 6 + Math.abs(Math.sin(danceTime * 2)) * -5; // gentle waltz rise-and-fall
-        const turn = Math.cos(danceTime * 0.85); // -1 to 1 simulates slow 360 waltz rotation
-        const tilt = Math.sin(danceTime) * 0.055;
-        const dressFlow = Math.sin(danceTime * 1.7) * 18;
-
-        // Soft floor shadow under couple
-        dCtx.fillStyle = 'rgba(10, 2, 4, 0.55)';
-        dCtx.beginPath();
-        dCtx.ellipse(cx, stageY + 2, 54 + Math.abs(dressFlow) * 0.4, 14, 0, 0, Math.PI * 2);
-        dCtx.fill();
-
-        dCtx.save();
-        dCtx.translate(cx, cy);
-        dCtx.rotate(tilt);
-
-        // Groom (classic dark tuxedo with subtle golden rim light)
-        const gx = 14 * turn;
-        dCtx.fillStyle = '#120C0F';
-        dCtx.strokeStyle = 'rgba(243, 223, 158, 0.35)';
-        dCtx.lineWidth = 1.2;
-        // Groom legs & torso
-        dCtx.beginPath();
-        dCtx.moveTo(gx - 12, 0);
-        dCtx.lineTo(gx - 15, -92);
-        dCtx.quadraticCurveTo(gx - 22, -138, gx - 8, -152);
-        dCtx.lineTo(gx + 14, -152);
-        dCtx.quadraticCurveTo(gx + 24, -138, gx + 17, -90);
-        dCtx.lineTo(gx + 14, 0);
-        dCtx.closePath();
-        dCtx.fill();
-        dCtx.stroke();
-        // Groom head
-        dCtx.beginPath();
-        dCtx.arc(gx + 2, -170, 14, 0, Math.PI * 2);
-        dCtx.fill();
-        dCtx.stroke();
-
-        // Bride (luminous ivory-champagne flowing satin gown)
-        const bx = -14 * turn;
-        const gownGrad = dCtx.createLinearGradient(bx - 42, -145, bx + 38, 6);
-        gownGrad.addColorStop(0, '#FFF9EB');
-        gownGrad.addColorStop(0.5, '#EAD8B7');
-        gownGrad.addColorStop(1, '#B38E5D');
-        dCtx.fillStyle = gownGrad;
-
-        // Flowing animated skirt with waltz swirl
-        dCtx.beginPath();
-        dCtx.moveTo(bx - 8, -108);
-        dCtx.bezierCurveTo(
-          bx - 36 - dressFlow * 0.6, -55,
-          bx - 64 - dressFlow, -12,
-          bx - 52 - dressFlow * 0.9, 4
-        );
-        dCtx.quadraticCurveTo(bx - 5, 14, bx + 32 - dressFlow * 0.3, 2);
-        dCtx.bezierCurveTo(
-          bx + 26, -32,
-          bx + 18, -72,
-          bx + 10, -108
-        );
-        dCtx.closePath();
-        dCtx.fill();
-
-        // Bride bodice & graceful arms embracing groom
-        dCtx.beginPath();
-        dCtx.moveTo(bx - 10, -106);
-        dCtx.quadraticCurveTo(bx - 14, -134, bx - 6, -145);
-        dCtx.lineTo(bx + 10, -145);
-        dCtx.quadraticCurveTo(bx + 14, -130, bx + 10, -106);
-        dCtx.closePath();
-        dCtx.fill();
-
-        // Bride head + classic chignon bun
-        dCtx.fillStyle = '#F5E5C8';
-        dCtx.beginPath();
-        dCtx.arc(bx + 1, -161, 12.5, 0, Math.PI * 2);
-        dCtx.fill();
-        dCtx.fillStyle = '#2B1615';
-        dCtx.beginPath();
-        dCtx.arc(bx - 9, -163, 7, 0, Math.PI * 2);
-        dCtx.fill();
-
-        // Extended clasped waltz arm silhouette
-        dCtx.strokeStyle = 'rgba(250, 236, 194, 0.72)';
-        dCtx.lineWidth = 3.2;
-        dCtx.lineCap = 'round';
-        dCtx.beginPath();
-        dCtx.moveTo(bx - 6, -136);
-        dCtx.quadraticCurveTo(bx - 28, -146, bx - 38 + turn * 10, -162);
-        dCtx.stroke();
-
-        dCtx.restore();
-      }
-      requestAnimationFrame(renderDanceLoop);
-    }
+    heroVideo.addEventListener('loadeddata', ensureHeroVideoPlays);
+    heroVideo.addEventListener('canplay', ensureHeroVideoPlays);
+    document.getElementById('btnDirectOpen').addEventListener('click', ensureHeroVideoPlays);
+    gCanvas.addEventListener('pointerdown', ensureHeroVideoPlays, { once: true });
 
     // Boot
     window.addEventListener('load', () => {
@@ -2167,14 +1980,12 @@
       glitterAnimId = requestAnimationFrame(renderGlitterLoop);
       initMotes();
       animateMotes();
-      resizeDanceCanvas();
-      renderDanceLoop();
+      ensureHeroVideoPlays();
       drawQR('ZAFA-V2|VM2027|SOFIA|INIT');
     });
     window.addEventListener('resize', () => {
       if (!isOpened) createGlitterParticles();
       initMotes();
-      resizeDanceCanvas();
     });
   </script>
 </body>
