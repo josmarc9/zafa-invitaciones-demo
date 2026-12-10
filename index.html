@@ -1142,7 +1142,7 @@
         <!-- SCENE 2: THEATRICAL SPOTLIGHT HERO -->
         <section class="hero-stage" id="heroStage">
           <div class="hero-bg-img"></div>
-          <video class="hero-video" id="heroVideo" autoplay loop muted playsinline preload="none">
+          <video class="hero-video" id="heroVideo" autoplay loop muted playsinline preload="auto" poster="./assets/hero_stage.jpg">
             <source src="./assets/hero_stage_dance.mp4" type="video/mp4" />
           </video>
           <div class="hero-spot-pulse"></div>
@@ -1569,12 +1569,19 @@
       glitterAnimId = requestAnimationFrame(renderGlitter);
     });
 
-    // Optional future hero_stage_dance.mp4 auto-upgrade if present
+    // Play real Google Flow dancing couple video loop (instant autoplay on mobile & desktop)
     const heroVideo = document.getElementById('heroVideo');
-    heroVideo.addEventListener('canplay', () => {
-      heroVideo.classList.add('ready');
-      heroVideo.play().catch(() => {});
-    });
+    function playDanceVideo() {
+      if (!heroVideo) return;
+      heroVideo.muted = true;
+      heroVideo.play().then(() => {
+        heroVideo.classList.add('ready');
+      }).catch(() => {});
+    }
+    heroVideo.addEventListener('loadeddata', playDanceVideo);
+    heroVideo.addEventListener('canplay', playDanceVideo);
+    document.getElementById('btnTapOpen').addEventListener('click', playDanceVideo);
+    gCanvas.addEventListener('pointerdown', playDanceVideo, { once: true });
 
     // =====================================================
     // 2. FLOATING GOLDEN DUST MOTES OVER SPOTLIGHT
