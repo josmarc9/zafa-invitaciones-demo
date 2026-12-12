@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Karen & Aslhey — 25 · 12 · 2026 | Salón Zafa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pearl: #FCF9F4;
+      --ivory: #F5EFE4;
+      --champagne: #EBE0CC;
+      --gold-pale: #FAF0D1;
+      --gold-light: #DFBE6F;
+      --gold: #B88E38;
+      --gold-deep: #8A651D;
+      --espresso: #2B2017;
+      --espresso-soft: #635243;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --script: 'Pinyon Script', cursive;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #14110E;
+      color: var(--espresso);
+      font-family: var(--sans);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .stage-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(214, 178, 94, 0.18), transparent 55%),
+        radial-gradient(ellipse at 85% 95%, rgba(245, 239, 228, 0.08), transparent 50%),
+        #14110E;
+    }
+
+    .phone-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      height: 844px;
+      max-height: calc(100vh - 40px);
+      border-radius: 40px;
+      overflow: hidden;
+      background: var(--pearl);
+      border: 1.5px solid rgba(184, 142, 56, 0.45);
+      box-shadow:
+        0 36px 96px rgba(0, 0, 0, 0.72),
+        0 0 0 9px #1A1612,
+        0 0 48px rgba(214, 178, 94, 0.16);
+    }
+
+    @media (max-width: 520px) {
+      .stage-shell { padding: 0; background: var(--pearl); }
+      .phone-viewport {
+        max-width: 100%;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* Discreet corner icons */
+    .corner-ctrls {
+      position: absolute;
+      top: 14px; right: 14px;
+      z-index: 80;
+      display: flex; gap: 7px;
+    }
+    .icon-dot {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(252, 249, 244, 0.78);
+      border: 1px solid rgba(184, 142, 56, 0.55);
+      color: var(--gold-deep);
+      font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(43, 32, 23, 0.1);
+    }
+    .icon-dot:hover { background: var(--gold-pale); }
+    .icon-dot.active { background: var(--gold); color: #FFFFFF; border-color: var(--gold); }
+
+    .inv-scroll {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      position: relative;
+    }
+    .inv-scroll::-webkit-scrollbar { display: none; }
+
+    /* =========================================
+       SCENE 1: GOLDEN GLITTER + PEARL WHITE VELVET CURTAINS
+       ========================================= */
+    .opening-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      overflow: hidden;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    .opening-overlay.finished {
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: -2%; bottom: -2%;
+      width: 51%;
+      z-index: 2;
+      overflow: hidden;
+      will-change: transform;
+      transition: transform 2s cubic-bezier(0.77, 0, 0.175, 1), filter 2s ease;
+      box-shadow: 0 0 36px rgba(43, 32, 23, 0.25);
+    }
+    .curtain-panel::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url('./assets/curtain_white_gold.jpg');
+      background-size: cover;
+      background-position: right center;
+    }
+    .curtain-panel.left { left: 0; transform-origin: left center; }
+    .curtain-panel.right { right: 0; transform-origin: right center; }
+    .curtain-panel.right::before { transform: scaleX(-1); }
+
+    .opening-overlay.parting .curtain-panel.left {
+      transform: translateX(-104%) scaleX(0.8);
+    }
+    .opening-overlay.parting .curtain-panel.right {
+      transform: translateX(104%) scaleX(0.8);
+    }
+
+    #glitterCanvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      z-index: 5;
+      touch-action: none;
+      cursor: grab;
+      transition: opacity 0.9s ease;
+    }
+    .opening-overlay.parting #glitterCanvas { opacity: 0; pointer-events: none; }
+
+    .opening-poetry {
+      position: absolute; inset: 0; z-index: 7;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 36px 28px;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(252, 249, 244, 0.84) 0%, rgba(252, 249, 244, 0.45) 45%, transparent 78%);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .opening-overlay.parting .opening-poetry { opacity: 0; transform: scale(1.03); }
+
+    .poetry-top {
+      font-family: var(--serif); font-style: italic;
+      font-size: 16px; letter-spacing: 0.6px;
+      color: var(--gold-deep);
+      margin-bottom: 12px;
+    }
+    .poetry-main {
+      font-family: var(--serif);
+      font-size: 40px; line-height: 1.05; font-weight: 500;
+      color: var(--espresso);
+      margin-bottom: 14px;
+    }
+    .poetry-main em { font-style: italic; color: var(--gold-deep); }
+    .poetry-whisper {
+      font-size: 10.5px; letter-spacing: 2.8px; text-transform: uppercase;
+      color: var(--espresso-soft);
+      margin-bottom: 22px;
+    }
+    .poetry-line {
+      width: 120px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      position: relative; margin-bottom: 24px;
+    }
+    .poetry-spark {
+      position: absolute; top: -4px; left: 10%;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 14px 3px rgba(184, 142, 56, 0.7);
+      animation: glideSpark 2.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    @keyframes glideSpark {
+      0% { left: 6%; opacity: 0.3; }
+      50% { left: 86%; opacity: 1; }
+      100% { left: 6%; opacity: 0.3; }
+    }
+    .poetry-tap {
+      pointer-events: auto;
+      background: none; border: none;
+      border-bottom: 1px solid rgba(138, 101, 29, 0.55);
+      padding: 6px 4px;
+      font-family: var(--serif); font-style: italic;
+      font-size: 15.5px; color: var(--espresso);
+      cursor: pointer;
+    }
+
+    /* =========================================
+       SCENE 2: LUMINOUS WHITE & GOLD HERO
+       ========================================= */
+    .hero-stage {
+      position: relative;
+      height: 844px; min-height: 100%;
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      text-align: center; padding: 48px 24px 32px;
+      background: var(--pearl);
+    }
+
+    .hero-bg-img {
+      position: absolute; inset: -3%;
+      background-image: url('./assets/hero_white_gold.jpg');
+      background-size: cover;
+      background-position: center 48%;
+      transform: scale(1.03);
+      z-index: 0;
+    }
+    .hero-stage.active .hero-bg-img {
+      animation: ivoryDrift 11s ease-in-out infinite;
+    }
+    @keyframes ivoryDrift {
+      0%   { transform: scale(1.02) translate(0px, 0px); }
+      50%  { transform: scale(1.06) translate(0px, -5px); }
+      100% { transform: scale(1.02) translate(0px, 0px); }
+    }
+
+    /* Soft pearl-ivory vignette at top and bottom for crisp editorial contrast */
+    .hero-vignette {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(252, 249, 244, 0.92) 0%,
+        rgba(252, 249, 244, 0.58) 22%,
+        rgba(252, 249, 244, 0.0) 36%,
+        rgba(252, 249, 244, 0.0) 64%,
+        rgba(252, 249, 244, 0.82) 80%,
+        rgba(252, 249, 244, 0.97) 100%
+      );
+    }
+
+    #ambientMotes {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 2; pointer-events: none;
+    }
+
+    .hero-border {
+      position: absolute; inset: 14px;
+      border: 1px solid rgba(184, 142, 56, 0.35);
+      border-radius: 22px; pointer-events: none; z-index: 3;
+    }
+
+    .hero-top, .hero-bottom {
+      position: relative; z-index: 4; width: 100%;
+      display: flex; flex-direction: column; align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 9.5px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold-deep); margin-bottom: 6px;
+    }
+    .hero-couple {
+      font-family: var(--serif);
+      font-size: 46px; font-weight: 500; line-height: 1.02;
+      color: var(--espresso);
+    }
+    .hero-couple .amp {
+      font-family: var(--script);
+      font-size: 44px; color: var(--gold); margin: 0 6px; font-weight: 400;
+    }
+    .hero-fullnames {
+      font-family: var(--serif); font-style: italic;
+      font-size: 13.5px; color: var(--espresso-soft);
+      margin-top: 6px; max-width: 310px; line-height: 1.35;
+    }
+
+    .hero-invite-line {
+      font-family: var(--serif); font-style: italic;
+      font-size: 17px; color: var(--espresso-soft); margin-bottom: 10px;
+    }
+    .hero-date-ribbon {
+      font-family: var(--serif); font-variant-numeric: lining-nums;
+      font-size: 24px; letter-spacing: 7px; color: var(--espresso);
+      padding: 7px 24px;
+      border-top: 1px solid rgba(184, 142, 56, 0.55);
+      border-bottom: 1px solid rgba(184, 142, 56, 0.55);
+      margin-bottom: 8px;
+    }
+    .hero-place {
+      font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold-deep); font-weight: 500; margin-bottom: 16px;
+    }
+
+    .cd-inline {
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+      margin-bottom: 14px;
+    }
+    .cd-unit-wrap { text-align: center; }
+    .cd-val {
+      font-family: var(--serif); font-variant-numeric: lining-nums;
+      font-size: 24px; font-weight: 600; color: var(--gold-deep); line-height: 1;
+    }
+    .cd-lbl {
+      font-size: 8px; letter-spacing: 1.8px; text-transform: uppercase;
+      color: var(--espresso-soft); margin-top: 3px;
+    }
+
+    .scroll-cue {
+      font-size: 9px; letter-spacing: 3.4px; text-transform: uppercase;
+      color: var(--gold-deep); opacity: 0.8;
+      animation: floatCue 2.4s ease-in-out infinite;
+    }
+    @keyframes floatCue {
+      0%, 100% { transform: translateY(0); opacity: 0.45; }
+      50% { transform: translateY(5px); opacity: 0.95; }
+    }
+
+    /* =========================================
+       WHITE SILK & PEARL EDITORIAL SURFACES
+       ========================================= */
+    .silk-band {
+      position: relative;
+      background-image:
+        linear-gradient(180deg, rgba(252, 249, 244, 0.72) 0%, rgba(252, 249, 244, 0.35) 22%, rgba(252, 249, 244, 0.35) 78%, rgba(252, 249, 244, 0.78) 100%),
+        url('./assets/silk_white_gold.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .band-section {
+      position: relative;
+      padding: 60px 26px;
+    }
+
+    .pearl-surface {
+      position: relative;
+      background: #FFFFFF;
+      color: var(--espresso);
+      padding: 66px 26px;
+    }
+
+    .lace-top, .lace-bottom {
+      position: absolute; left: 0; right: 0; height: 18px; pointer-events: none;
+      background-repeat: repeat-x; background-size: 44px 18px;
+    }
+    .lace-top {
+      top: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='18' viewBox='0 0 44 18'%3E%3Cpath d='M0 0 Q22 17 44 0' fill='none' stroke='%23B88E38' stroke-width='1.3'/%3E%3Cpath d='M6 0 Q22 12 38 0' fill='none' stroke='%23B88E38' stroke-width='0.7' opacity='0.6'/%3E%3Ccircle cx='22' cy='10' r='1.8' fill='%23B88E38'/%3E%3C/svg%3E");
+    }
+    .lace-bottom {
+      bottom: 0; transform: rotate(180deg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='18' viewBox='0 0 44 18'%3E%3Cpath d='M0 0 Q22 17 44 0' fill='none' stroke='%23B88E38' stroke-width='1.3'/%3E%3Cpath d='M6 0 Q22 12 38 0' fill='none' stroke='%23B88E38' stroke-width='0.7' opacity='0.6'/%3E%3Ccircle cx='22' cy='10' r='1.8' fill='%23B88E38'/%3E%3C/svg%3E");
+    }
+
+    .reveal-el {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-el.in { opacity: 1; transform: translateY(0); }
+
+    .kicker {
+      text-align: center; font-size: 9.5px; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gold-deep); margin-bottom: 8px;
+    }
+    .heading {
+      text-align: center; font-family: var(--serif);
+      font-size: 38px; font-weight: 500; line-height: 1.06;
+      color: var(--espresso); margin-bottom: 12px;
+    }
+    .sub-italic {
+      text-align: center; font-family: var(--serif); font-style: italic;
+      font-size: 16.5px; line-height: 1.5; max-width: 300px;
+      margin: 0 auto 28px; color: var(--espresso-soft);
+    }
+    .hairline-divider {
+      width: 64px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 26px auto;
+    }
+
+    .btn-gold-luxury {
+      display: inline-block;
+      background: linear-gradient(135deg, #E4C578 0%, #B88E38 55%, #8F681E 100%);
+      color: #FFFFFF;
+      border: none; border-radius: 999px;
+      padding: 12px 26px;
+      font-family: var(--sans); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      cursor: pointer; box-shadow: 0 10px 24px rgba(138, 101, 29, 0.28);
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .btn-gold-luxury:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-gold-outline {
+      display: inline-block; background: rgba(255, 255, 255, 0.72);
+      color: var(--gold-deep); border: 1px solid rgba(184, 142, 56, 0.65);
+      border-radius: 999px; padding: 11px 22px;
+      font-family: var(--sans); font-size: 10.5px; font-weight: 500;
+      letter-spacing: 1.8px; text-transform: uppercase; text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       SCENE 3: PEARL WHITE & GOLD LACE ENVELOPE (SCROLL-DRIVEN)
+       ========================================= */
+    .env-container {
+      max-width: 320px; margin: 24px auto 6px; perspective: 1100px;
+    }
+    .env-scene {
+      position: relative; height: 375px; cursor: pointer;
+    }
+    .env-back {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      height: 172px; border-radius: 14px; background: #DFD2BC; z-index: 1;
+    }
+    .env-flap-3d {
+      position: absolute; bottom: 76px; left: 0; right: 0; height: 96px;
+      background: linear-gradient(180deg, #FBF7EF, #E9DEC9);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(calc(var(--open, 0) * 178deg));
+      z-index: 4;
+      transition: transform 0.16s linear;
+      filter: drop-shadow(0 4px 6px rgba(43, 32, 23, 0.12));
+    }
+    .env-scene.flap-behind .env-flap-3d {
+      z-index: 1;
+      background: linear-gradient(180deg, #E2D5BE, #EFE6D5);
+    }
+    .env-letter {
+      position: absolute; left: 14px; right: 14px; bottom: 22px;
+      background: #FFFFFF;
+      color: var(--espresso);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 22px 18px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(43, 32, 23, 0.14);
+      z-index: 2; will-change: transform;
+      transform: translateY(calc(16px - var(--open, 0) * 165px)) scale(calc(0.94 + var(--open, 0) * 0.06));
+      transition: transform 0.16s linear;
+    }
+    .env-letter::before {
+      content: ''; position: absolute; inset: 7px;
+      border: 1px solid rgba(184, 142, 56, 0.38);
+      border-radius: 6px; pointer-events: none;
+    }
+    .env-letter h3 {
+      font-family: var(--script); font-size: 32px; font-weight: 400;
+      color: var(--gold-deep); margin-bottom: 6px;
+    }
+    .env-letter p {
+      font-family: var(--serif); font-size: 15px; line-height: 1.52; color: var(--espresso-soft);
+    }
+    .env-body {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 172px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #FFFFFF, #F3EBDC);
+      border: 1.5px solid rgba(184, 142, 56, 0.72);
+      box-shadow: 0 20px 44px rgba(43, 32, 23, 0.16);
+      z-index: 3; overflow: hidden;
+    }
+    .env-body::before {
+      content: ''; position: absolute; inset: 7px;
+      border: 1.5px dotted rgba(184, 142, 56, 0.55); border-radius: 10px;
+    }
+    .env-seal {
+      position: absolute; left: 50%; bottom: 64px;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #FFF6D6, #D6B25E 52%, #8F681D 100%);
+      color: #FFFFFF;
+      font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(138, 101, 29, 0.38);
+      z-index: 5; pointer-events: none;
+      transform: translateX(-50%) scale(calc(1 - var(--open, 0) * 0.4));
+      opacity: calc(1 - var(--open, 0) * 1.6);
+      transition: transform 0.16s linear, opacity 0.16s linear;
+    }
+
+    /* =========================================
+       SCENE 4: FULL-MONTH 3D FLIP CALENDAR (DEC 25, 2026)
+       ========================================= */
+    .cal-pad-wrap {
+      perspective: 1200px; max-width: 312px; margin: 0 auto 22px;
+    }
+    .cal-pad {
+      position: relative;
+      background: #FFFFFF; color: var(--espresso);
+      border: 1.5px solid var(--gold); border-radius: 14px;
+      padding: 20px 16px 18px;
+      box-shadow: 0 20px 46px rgba(43, 32, 23, 0.14), 0 6px 0 -2px #EFE7D8, 0 11px 0 -4px #DFD2BC;
+      cursor: pointer;
+    }
+    .cal-rings {
+      display: flex; justify-content: center; gap: 46px;
+      margin-top: -30px; margin-bottom: 12px;
+    }
+    .cal-rings span {
+      width: 10px; height: 22px; border-radius: 99px;
+      background: linear-gradient(180deg, #FAF0D1, #9A7222);
+      box-shadow: 0 4px 10px rgba(43, 32, 23, 0.25);
+    }
+    .cal-page {
+      transform-origin: top center;
+      transition: transform 0.5s cubic-bezier(0.64, 0.04, 0.35, 1), opacity 0.28s ease;
+    }
+    .cal-page.flipping { transform: rotateX(-86deg); opacity: 0.12; }
+    .cal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(184, 142, 56, 0.28);
+      padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .cal-month-title {
+      font-family: var(--serif); font-size: 22px; font-weight: 600;
+      color: var(--gold-deep); letter-spacing: 1px;
+    }
+    .cal-year {
+      font-family: var(--serif); font-variant-numeric: lining-nums;
+      font-size: 14px; color: var(--gold); letter-spacing: 2px;
+    }
+    .cal-weekdays, .cal-days {
+      display: grid; grid-template-columns: repeat(7, 1fr); text-align: center;
+    }
+    .cal-weekdays span {
+      font-size: 9px; font-weight: 600; letter-spacing: 1px;
+      color: var(--espresso-soft); padding-bottom: 6px;
+    }
+    .cal-days span {
+      font-family: var(--serif); font-variant-numeric: lining-nums;
+      font-size: 15px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--espresso); position: relative;
+    }
+    .cal-days span.wedding-day {
+      font-weight: 700; color: var(--gold-deep);
+    }
+    .cal-days span.wedding-day::after {
+      content: ''; position: absolute;
+      width: 28px; height: 28px;
+      border: 1.8px solid var(--gold);
+      border-radius: 50% 44% 52% 48%;
+      background: rgba(214, 178, 94, 0.16);
+    }
+    .cal-tap-hint {
+      text-align: center; font-size: 10px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold-deep); margin-top: 10px;
+    }
+    .cal-footer-copy {
+      text-align: center; font-family: var(--serif);
+      font-size: 20px; font-weight: 600; color: var(--espresso); margin-bottom: 4px;
+    }
+    .cal-footer-sub {
+      text-align: center; font-family: var(--serif); font-style: italic;
+      font-size: 15.5px; color: var(--espresso-soft); margin-bottom: 18px;
+    }
+
+    /* =========================================
+       SCENE 5: EDITORIAL TIMELINE
+       ========================================= */
+    .editorial-timeline {
+      position: relative; max-width: 300px; margin: 12px auto 0;
+    }
+    .editorial-timeline::before {
+      content: ''; position: absolute; left: 50%; top: 8px; bottom: 8px;
+      width: 1px; transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent, rgba(184, 142, 56, 0.55) 12%, rgba(184, 142, 56, 0.55) 88%, transparent);
+    }
+    .et-row {
+      display: grid; grid-template-columns: 1fr 24px 1fr;
+      align-items: center; gap: 10px; padding: 16px 0;
+    }
+    .et-time {
+      text-align: right; font-family: var(--serif); font-variant-numeric: lining-nums;
+      font-size: 15px; letter-spacing: 1.5px; color: var(--gold-deep); font-weight: 600;
+    }
+    .et-dot {
+      width: 8px; height: 8px; margin: 0 auto; transform: rotate(45deg);
+      background: var(--gold-pale); border: 1.5px solid var(--gold); position: relative; z-index: 2;
+    }
+    .et-event { text-align: left; }
+    .et-event strong {
+      display: block; font-family: var(--serif); font-size: 20px;
+      font-weight: 600; color: var(--espresso); line-height: 1.1;
+    }
+    .et-event span { display: block; font-size: 11px; color: var(--espresso-soft); margin-top: 2px; }
+
+    /* =========================================
+       SCENE 6: ARCHED SALÓN ZAFA LOCATION
+       ========================================= */
+    .arch-frame {
+      max-width: 276px; margin: 0 auto 22px; padding: 7px;
+      border: 1.5px solid rgba(184, 142, 56, 0.72);
+      border-radius: 150px 150px 12px 12px;
+      background: #FFFFFF;
+      box-shadow: 0 20px 48px rgba(43, 32, 23, 0.14);
+    }
+    .arch-photo {
+      width: 100%; height: 286px;
+      border-radius: 142px 142px 8px 8px;
+      background-image: url('./assets/salon_white_gold.jpg');
+      background-size: cover; background-position: center;
+    }
+    .venue-title {
+      text-align: center; font-family: var(--serif);
+      font-size: 30px; color: var(--espresso); margin-bottom: 4px;
+    }
+    .venue-address {
+      text-align: center; font-size: 12px; letter-spacing: 1px;
+      color: var(--espresso-soft); margin-bottom: 18px;
+    }
+    .venue-links {
+      display: flex; justify-content: center; gap: 10px;
+    }
+
+    /* =========================================
+       SCENE 7: LLUVIA DE SOBRES + DRESS CODE
+       ========================================= */
+    .note-block {
+      text-align: center; max-width: 300px; margin: 0 auto;
+    }
+    .note-icon {
+      font-family: var(--serif); font-size: 26px; color: var(--gold); margin-bottom: 6px;
+    }
+    .note-block h3 {
+      font-family: var(--serif); font-size: 28px; font-weight: 500;
+      color: var(--espresso); margin-bottom: 8px;
+    }
+    .note-block p {
+      font-size: 13px; line-height: 1.65; color: var(--espresso-soft);
+    }
+
+    /* =========================================
+       SCENE 8: CHAMPAGNE & GOLD RSVP + ENTRY PASS
+       ========================================= */
+    .rsvp-gold-band {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(214, 178, 94, 0.22), transparent 62%),
+        linear-gradient(180deg, #F6EFE2 0%, #EDE2CE 100%);
+      padding: 64px 26px 46px;
+      color: var(--espresso);
+    }
+
+    .rsvp-form { max-width: 320px; margin: 0 auto; }
+    .rsvp-toggle-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;
+    }
+    .rsvp-pill {
+      padding: 12px 10px; border-radius: 999px;
+      border: 1px solid rgba(184, 142, 56, 0.6);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--espresso); font-family: var(--serif); font-size: 16px;
+      cursor: pointer; transition: all 0.25s ease;
+    }
+    .rsvp-pill.on {
+      background: linear-gradient(135deg, #E2C273, #B48A34);
+      color: #FFFFFF; font-weight: 600; border-color: var(--gold);
+    }
+
+    .ed-field { margin-bottom: 16px; }
+    .ed-field label {
+      display: block; font-size: 9.5px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; font-weight: 600;
+    }
+    .ed-field input, .ed-field select {
+      width: 100%; padding: 10px 4px;
+      background: transparent; border: none;
+      border-bottom: 1px solid rgba(138, 101, 29, 0.45);
+      color: var(--espresso); font-family: var(--serif); font-size: 17px; outline: none;
+    }
+    .ed-field input::placeholder { color: rgba(99, 82, 67, 0.55); font-style: italic; }
+    .ed-field input:focus, .ed-field select:focus { border-bottom-color: var(--gold-deep); }
+
+    .rsvp-submit-btn {
+      width: 100%; margin-top: 10px; padding: 13px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #E2C273 0%, #B88E38 55%, #8F681E 100%);
+      color: #FFFFFF; font-family: var(--sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(138, 101, 29, 0.25);
+    }
+    .rsvp-wa-btn {
+      width: 100%; margin-top: 10px; padding: 11px; border-radius: 999px;
+      border: 1px solid rgba(27, 122, 67, 0.4);
+      background: #1B7A43; color: #FFFFFF;
+      font-size: 11.5px; font-weight: 600; letter-spacing: 0.6px; cursor: pointer;
+    }
+    .rsvp-msg {
+      display: none; margin-top: 14px; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid rgba(184, 142, 56, 0.5); background: #FFFFFF;
+      color: var(--espresso); font-family: var(--serif); font-size: 15.5px; text-align: center;
+    }
+    .rsvp-msg.show { display: block; }
+
+    .zafa-colophon {
+      text-align: center; padding: 22px 16px 34px;
+      background: #2B2017; color: rgba(250, 240, 209, 0.65);
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .zafa-colophon b {
+      display: block; margin-top: 4px; font-family: var(--serif);
+      font-size: 15px; letter-spacing: 5px; color: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <div class="phone-viewport">
+      <div class="corner-ctrls">
+        <button class="icon-dot" id="btnAudio" type="button" title="Música" aria-label="Música">♪</button>
+        <button class="icon-dot" id="btnReplay" type="button" title="Repetir telón" aria-label="Repetir telón">↻</button>
+      </div>
+
+      <!-- SCENE 1: GOLDEN GLITTER + PEARL WHITE VELVET CURTAINS -->
+      <div class="opening-overlay" id="openingOverlay">
+        <div class="curtain-panel left"></div>
+        <div class="curtain-panel right"></div>
+        <canvas id="glitterCanvas"></canvas>
+        <div class="opening-poetry">
+          <div class="poetry-top">Una invitación especial te espera</div>
+          <h1 class="poetry-main">Desliza el <em>brillo</em><br>para abrir</h1>
+          <div class="poetry-whisper">Karen &amp; Aslhey · 25 · 12 · 2026</div>
+          <div class="poetry-line"><div class="poetry-spark"></div></div>
+          <button class="poetry-tap" id="btnTapOpen" type="button">o toca aquí para abrir el telón</button>
+        </div>
+      </div>
+
+      <!-- SCROLLABLE INVITATION -->
+      <div class="inv-scroll" id="invScroll">
+        <!-- SCENE 2: WHITE & GOLD HERO -->
+        <section class="hero-stage" id="heroStage">
+          <div class="hero-bg-img"></div>
+          <div class="hero-vignette"></div>
+          <canvas id="ambientMotes"></canvas>
+          <div class="hero-border"></div>
+
+          <div class="hero-top">
+            <div class="hero-eyebrow">Nuestra Boda</div>
+            <h2 class="hero-couple">Karen <span class="amp">&amp;</span> Aslhey</h2>
+            <div class="hero-fullnames">Karen Judyza Gonzalez Angulo &amp; Jesus Aslhey Espinosa Obando</div>
+          </div>
+
+          <div class="hero-bottom">
+            <div class="hero-invite-line">Te invitamos a celebrar el inicio de nuestra historia</div>
+            <div class="hero-date-ribbon">25 · 12 · 2026</div>
+            <div class="hero-place">Salón Zafa · 8:00 PM</div>
+
+            <div class="cd-inline">
+              <div class="cd-unit-wrap"><div class="cd-val" id="cdD">--</div><div class="cd-lbl">Días</div></div>
+              <div class="cd-unit-wrap"><div class="cd-val" id="cdH">--</div><div class="cd-lbl">Horas</div></div>
+              <div class="cd-unit-wrap"><div class="cd-val" id="cdM">--</div><div class="cd-lbl">Min</div></div>
+              <div class="cd-unit-wrap"><div class="cd-val" id="cdS">--</div><div class="cd-lbl">Seg</div></div>
+            </div>
+            <div class="scroll-cue">↓ Desliza ↓</div>
+          </div>
+        </section>
+
+        <!-- SEAMLESS WHITE SILK BAND 1: ENVELOPE + REAL DEC 2026 CALENDAR -->
+        <div class="silk-band">
+          <section class="band-section" id="envelopeSection">
+            <div class="env-container">
+              <div class="env-scene" id="envScene" style="--open: 0;">
+                <div class="env-back"></div>
+                <div class="env-flap-3d"></div>
+                <div class="env-letter">
+                  <h3>Querida familia y amigos,</h3>
+                  <p>
+                    Con la bendición de Dios y el amor de quienes nos rodean,
+                    <strong>Karen Judyza</strong> y <strong>Jesus Aslhey</strong> queremos compartir contigo
+                    la alegría de unir nuestras vidas en una noche inolvidable.
+                  </p>
+                </div>
+                <div class="env-body"></div>
+                <div class="env-seal">K&amp;A</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="band-section" id="calendarSection" style="padding-top: 8px;">
+            <div class="reveal-el">
+              <div class="kicker">Reserva la fecha</div>
+              <h2 class="heading">Pasa la página</h2>
+              <p class="sub-italic">Toca el calendario para llegar hasta nuestro gran día</p>
+            </div>
+
+            <div class="cal-pad-wrap reveal-el">
+              <div class="cal-pad" id="calPad">
+                <div class="cal-rings"><span></span><span></span><span></span></div>
+                <div class="cal-page" id="calPage">
+                  <div class="cal-head">
+                    <span class="cal-month-title" id="calMonthName">Octubre</span>
+                    <span class="cal-year">2026</span>
+                  </div>
+                  <div class="cal-weekdays">
+                    <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                  </div>
+                  <div class="cal-days" id="calDaysGrid"></div>
+                </div>
+                <div class="cal-tap-hint" id="calHint">Toca para pasar la hoja →</div>
+              </div>
+            </div>
+
+            <div class="reveal-el" style="text-align: center;">
+              <div class="cal-footer-copy">Viernes, 25 de Diciembre de 2026</div>
+              <div class="cal-footer-sub">Inicio a las 8:00 PM · Salón Zafa</div>
+              <button class="btn-gold-luxury" id="btnIcs" type="button">Agregar a mi calendario</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- SCENE 5: EDITORIAL TIMELINE -->
+        <section class="pearl-surface" id="timelineSection">
+          <div class="lace-top"></div>
+          <div class="reveal-el">
+            <div class="kicker">La velada</div>
+            <h2 class="heading">Itinerario</h2>
+          </div>
+
+          <div class="editorial-timeline reveal-el">
+            <div class="et-row">
+              <div class="et-time">8:00 PM</div>
+              <div class="et-dot"></div>
+              <div class="et-event"><strong>Recepción</strong><span>Bienvenida en Salón Zafa</span></div>
+            </div>
+            <div class="et-row">
+              <div class="et-time">8:30 PM</div>
+              <div class="et-dot"></div>
+              <div class="et-event"><strong>Ceremonia</strong><span>Entrada de Karen &amp; Aslhey</span></div>
+            </div>
+            <div class="et-row">
+              <div class="et-time">9:30 PM</div>
+              <div class="et-dot"></div>
+              <div class="et-event"><strong>Brindis &amp; Cena</strong><span>Celebración en familia</span></div>
+            </div>
+            <div class="et-row">
+              <div class="et-time">10:30 PM</div>
+              <div class="et-dot"></div>
+              <div class="et-event"><strong>Primer Baile</strong><span>Música, baile y fiesta</span></div>
+            </div>
+          </div>
+          <div class="lace-bottom"></div>
+        </section>
+
+        <!-- SEAMLESS WHITE SILK BAND 2: LOCATION SALÓN ZAFA -->
+        <div class="silk-band">
+          <section class="band-section" id="locationSection">
+            <div class="reveal-el">
+              <div class="kicker">Dónde</div>
+              <h2 class="heading">Ubicación</h2>
+            </div>
+
+            <div class="arch-frame reveal-el">
+              <div class="arch-photo"></div>
+            </div>
+
+            <div class="reveal-el" style="text-align: center;">
+              <div class="venue-title">Salón Zafa</div>
+              <div class="venue-address">Viernes 25 de Diciembre · Hora de inicio: 8:00 PM</div>
+              <div class="venue-links">
+                <a class="btn-gold-luxury" target="_blank" rel="noopener" href="https://maps.google.com/?q=Salon+Zafa">Google Maps</a>
+                <a class="btn-gold-outline" target="_blank" rel="noopener" href="https://waze.com/ul?q=Salon+Zafa">Waze</a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- SCENE 7: LLUVIA DE SOBRES + DETAILS -->
+        <section class="pearl-surface" id="giftsSection">
+          <div class="lace-top"></div>
+          <div class="note-block reveal-el">
+            <div class="kicker">Obsequio</div>
+            <div class="note-icon">✉</div>
+            <h3>Lluvia de Sobres</h3>
+            <p>
+              Tu presencia en este día tan especial es nuestro mejor regalo.
+              Si deseas tener un detalle con nosotros, agradeceremos tu muestra de cariño en lluvia de sobres.
+            </p>
+          </div>
+          <div class="hairline-divider reveal-el"></div>
+          <div class="note-block reveal-el">
+            <div class="kicker">Vestimenta</div>
+            <h3>Elegante</h3>
+            <p>
+              Te invitamos a lucir tu mejor gala para esta noche especial.
+              <em>Reservamos el color blanco exclusivamente para la novia.</em>
+            </p>
+          </div>
+          <div class="lace-bottom"></div>
+        </section>
+
+        <!-- SCENE 8: CHAMPAGNE & GOLD RSVP -->
+        <section class="rsvp-gold-band" id="rsvpSection">
+          <div class="reveal-el">
+            <div class="kicker">Confirmación</div>
+            <h2 class="heading">¿Nos acompañas?</h2>
+            <p class="sub-italic">Confirma tu asistencia para prepararte tu lugar con mucho cariño</p>
+          </div>
+
+          <div class="rsvp-form reveal-el">
+            <div class="rsvp-toggle-row">
+              <button class="rsvp-pill on" id="optYes" type="button">Sí, allí estaré</button>
+              <button class="rsvp-pill" id="optNo" type="button">No podré asistir</button>
+            </div>
+
+            <div class="ed-field">
+              <label for="inpName">Tu nombre completo</label>
+              <input id="inpName" type="text" placeholder="Ej. María Fernanda López" />
+            </div>
+            <div class="ed-field">
+              <label for="selPasses">Número de asistentes</label>
+              <select id="selPasses">
+                <option value="1">1 persona</option>
+                <option value="2" selected>2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4">4 personas</option>
+              </select>
+            </div>
+            <div class="ed-field">
+              <label for="inpNote">Mensaje para los novios o canción sugerida</label>
+              <input id="inpNote" type="text" placeholder="¡Muchas felicidades!..." />
+            </div>
+
+            <button class="rsvp-submit-btn" id="btnConfirm" type="button">Guardar confirmación</button>
+            <button class="rsvp-wa-btn" id="btnWa" type="button">Enviar confirmación por WhatsApp</button>
+            <div class="rsvp-msg" id="rsvpMsg"></div>
+          </div>
+        </section>
+
+        <footer class="zafa-colophon">
+          Invitación interactiva · Salón Zafa
+          <b>ZAFA EVENTOS</b>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // 1. GOLDEN & PEARL GLITTER PHYSICS + WHITE VELVET CURTAINS
+    // =====================================================
+    const openingOverlay = document.getElementById('openingOverlay');
+    const heroStage = document.getElementById('heroStage');
+    const gCanvas = document.getElementById('glitterCanvas');
+    const gCtx = gCanvas.getContext('2d');
+
+    let particles = [], pointerActive = false, lastPtr = null, isOpened = false, glitterAnimId = null;
+
+    function initGlitter() {
+      const rect = openingOverlay.getBoundingClientRect();
+      const w = Math.max(320, Math.floor(rect.width));
+      const h = Math.max(560, Math.floor(rect.height));
+      gCanvas.width = w; gCanvas.height = h;
+      particles = [];
+      const colors = ['#D6B25E', '#B88E38', '#FAF0D1', '#FFFFFF', '#E8CF88', '#9A7222'];
+      for (let i = 0; i < 1050; i++) {
+        particles.push({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: 0, vy: 0,
+          size: Math.random() * 2.5 + 0.8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.06 + 0.02,
+          blown: false,
+          alpha: 0.72 + Math.random() * 0.28
+        });
+      }
+      isOpened = false;
+    }
+
+    function scatterGlitter(clientX, clientY, radius = 72, force = 12) {
+      if (isOpened) return;
+      const rect = gCanvas.getBoundingClientRect();
+      const px = ((clientX - rect.left) / rect.width) * gCanvas.width;
+      const py = ((clientY - rect.top) / rect.height) * gCanvas.height;
+      const dxM = lastPtr ? px - lastPtr.x : 0;
+      const dyM = lastPtr ? py - lastPtr.y : 0;
+      lastPtr = { x: px, y: py };
+
+      let blownCount = 0;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (p.blown) { blownCount++; continue; }
+        const dx = p.x - px, dy = p.y - py;
+        const dist = Math.hypot(dx, dy);
+        if (dist < radius) {
+          const a = Math.atan2(dy, dx);
+          const push = (1 - dist / radius) * force + Math.random() * 4;
+          p.vx = Math.cos(a) * push + dxM * 0.22;
+          p.vy = Math.sin(a) * push + dyM * 0.22 - 1.5;
+          p.blown = true;
+          blownCount++;
+        }
+      }
+      if (blownCount >= particles.length * 0.26) openCurtains();
+    }
+
+    function renderGlitter() {
+      if (openingOverlay.classList.contains('finished')) return;
+      const w = gCanvas.width, h = gCanvas.height;
+      gCtx.clearRect(0, 0, w, h);
+
+      const rem = particles.filter(p => !p.blown).length / Math.max(1, particles.length);
+      gCtx.fillStyle = `rgba(252, 249, 244, ${0.32 * rem})`;
+      gCtx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.phase += p.speed;
+        const tw = 0.42 + 0.58 * Math.sin(p.phase);
+        if (p.blown) {
+          p.x += p.vx; p.y += p.vy;
+          p.vx *= 0.96; p.vy += 0.16; p.alpha *= 0.94;
+        }
+        if (p.alpha < 0.03) continue;
+        gCtx.globalAlpha = p.alpha * tw;
+        gCtx.fillStyle = p.color;
+        gCtx.beginPath();
+        gCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        gCtx.fill();
+
+        if (p.size > 2.3 && tw > 0.88) {
+          gCtx.fillStyle = '#FFFDF5';
+          gCtx.fillRect(p.x - 4, p.y - 0.5, 8, 1);
+          gCtx.fillRect(p.x - 0.5, p.y - 4, 1, 8);
+        }
+      }
+      gCtx.globalAlpha = 1;
+      glitterAnimId = requestAnimationFrame(renderGlitter);
+    }
+
+    function openCurtains() {
+      if (isOpened) return;
+      isOpened = true;
+      const cx = gCanvas.width / 2, cy = gCanvas.height / 2;
+      particles.forEach((p) => {
+        if (!p.blown) {
+          const a = Math.atan2(p.y - cy, p.x - cx);
+          p.vx = Math.cos(a) * (6 + Math.random() * 10);
+          p.vy = Math.sin(a) * (6 + Math.random() * 10);
+          p.blown = true;
+        }
+      });
+      openingOverlay.classList.add('parting');
+      heroStage.classList.add('active');
+      setTimeout(() => {
+        openingOverlay.classList.add('finished');
+        if (glitterAnimId) cancelAnimationFrame(glitterAnimId);
+      }, 2000);
+    }
+
+    gCanvas.addEventListener('pointerdown', (e) => { pointerActive = true; lastPtr = null; scatterGlitter(e.clientX, e.clientY, 76, 13); });
+    gCanvas.addEventListener('pointermove', (e) => { if (!pointerActive) return; scatterGlitter(e.clientX, e.clientY, 72, 12); });
+    window.addEventListener('pointerup', () => { pointerActive = false; lastPtr = null; });
+    document.getElementById('btnTapOpen').addEventListener('click', openCurtains);
+
+    document.getElementById('btnReplay').addEventListener('click', () => {
+      document.getElementById('invScroll').scrollTo({ top: 0, behavior: 'instant' });
+      openingOverlay.classList.remove('finished', 'parting');
+      heroStage.classList.remove('active');
+      initGlitter();
+      if (glitterAnimId) cancelAnimationFrame(glitterAnimId);
+      glitterAnimId = requestAnimationFrame(renderGlitter);
+    });
+
+    // =====================================================
+    // 2. FLOATING GOLDEN MOTES OVER HERO
+    // =====================================================
+    const mCanvas = document.getElementById('ambientMotes');
+    const mCtx = mCanvas.getContext('2d');
+    let motes = [];
+    function initMotes() {
+      const r = heroStage.getBoundingClientRect();
+      mCanvas.width = Math.max(320, Math.floor(r.width));
+      mCanvas.height = Math.max(700, Math.floor(r.height));
+      motes = Array.from({ length: 38 }, () => ({
+        x: Math.random() * mCanvas.width,
+        y: Math.random() * mCanvas.height,
+        r: Math.random() * 2 + 0.6,
+        vy: -(Math.random() * 0.24 + 0.08),
+        vx: (Math.random() - 0.5) * 0.18,
+        a: Math.random() * 0.55 + 0.2,
+        p: Math.random() * Math.PI * 2
+      }));
+    }
+    function animateMotes() {
+      mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
+      for (const m of motes) {
+        m.y += m.vy; m.x += m.vx + Math.sin(m.p) * 0.1; m.p += 0.02;
+        if (m.y < -10) { m.y = mCanvas.height + 10; m.x = Math.random() * mCanvas.width; }
+        mCtx.globalAlpha = m.a * (0.5 + 0.5 * Math.sin(m.p * 2));
+        mCtx.fillStyle = '#D6B25E';
+        mCtx.beginPath(); mCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2); mCtx.fill();
+      }
+      mCtx.globalAlpha = 1;
+      requestAnimationFrame(animateMotes);
+    }
+
+    // =====================================================
+    // 3. SOFT AMBIENT ROMANTIC SYNTH MUSIC
+    // =====================================================
+    let audioOn = false, audioCtx = null, audioTimer = null;
+    const btnAudio = document.getElementById('btnAudio');
+    function playTone(ctx, f, t, d) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.028, t + 0.5);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + d);
+    }
+    btnAudio.addEventListener('click', () => {
+      audioOn = !audioOn;
+      btnAudio.classList.toggle('active', audioOn);
+      if (audioOn) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const prog = [
+          [261.63, 329.63, 392.0, 523.25],
+          [220.0, 261.63, 329.63, 440.0],
+          [174.61, 220.0, 261.63, 349.23],
+          [196.0, 246.94, 293.66, 392.0],
+        ];
+        let k = 0;
+        const tick = () => {
+          if (!audioOn || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          prog[k % prog.length].forEach((f, i) => playTone(audioCtx, f, now + i * 0.14, 3.1));
+          k++;
+        };
+        tick();
+        audioTimer = setInterval(tick, 3200);
+      } else {
+        clearInterval(audioTimer);
+        if (audioCtx) { audioCtx.close(); audioCtx = null; }
+      }
+    });
+
+    // =====================================================
+    // 4. SCROLL-DRIVEN ENVELOPE + REVEALS
+    // =====================================================
+    const invScroll = document.getElementById('invScroll');
+    const envSection = document.getElementById('envelopeSection');
+    const envScene = document.getElementById('envScene');
+    let envManual = null;
+    function setEnv(p) {
+      envScene.style.setProperty('--open', p.toFixed(3));
+      envScene.classList.toggle('flap-behind', p > 0.35);
+    }
+    function updateEnv() {
+      if (envManual !== null) { setEnv(envManual); return; }
+      const vr = invScroll.getBoundingClientRect();
+      const sr = envSection.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (vr.bottom - sr.top - 120) / (vr.height * 0.46)));
+      setEnv(p);
+    }
+    invScroll.addEventListener('scroll', () => requestAnimationFrame(updateEnv), { passive: true });
+    envScene.addEventListener('click', () => {
+      const c = parseFloat(envScene.style.getPropertyValue('--open') || '0');
+      envManual = c > 0.5 ? 0 : 1;
+      updateEnv();
+    });
+
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { root: invScroll, threshold: 0.14 });
+    document.querySelectorAll('.reveal-el').forEach(el => revObs.observe(el));
+
+    // =====================================================
+    // 5. LIVE COUNTDOWN (DEC 25, 2026 · 8:00 PM) + 3D CALENDAR
+    // =====================================================
+    const TARGET_DATE = new Date('2026-12-25T20:00:00');
+    function tickCd() {
+      const diff = Math.max(0, TARGET_DATE - new Date());
+      document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdH').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cdM').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cdS').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+    tickCd();
+    setInterval(tickCd, 1000);
+
+    // 2026 real weekday offsets (Mon=0 ... Sun=6):
+    // Oct 1, 2026 = Thursday (3), 31 days
+    // Nov 1, 2026 = Sunday (6), 30 days
+    // Dec 1, 2026 = Tuesday (1), 31 days, Wedding Day = Friday 25
+    const calMonths = [
+      { name: 'Octubre', offset: 3, days: 31, highlight: null, hint: 'Toca para pasar a Noviembre →' },
+      { name: 'Noviembre', offset: 6, days: 30, highlight: null, hint: 'Toca para llegar a Diciembre →' },
+      { name: 'Diciembre', offset: 1, days: 31, highlight: 25, hint: '✦ Viernes 25 de Diciembre · 8:00 PM ✦' },
+    ];
+    let calIdx = 2; // Start directly on December 2026 (and allow flipping through months)
+    const calPage = document.getElementById('calPage');
+    const calMonthName = document.getElementById('calMonthName');
+    const calDaysGrid = document.getElementById('calDaysGrid');
+    const calHint = document.getElementById('calHint');
+
+    function renderMonth(idx) {
+      const m = calMonths[idx];
+      calMonthName.textContent = m.name;
+      calHint.textContent = m.hint;
+      let html = '';
+      for (let i = 0; i < m.offset; i++) html += '<span></span>';
+      for (let d = 1; d <= m.days; d++) {
+        const cls = d === m.highlight ? ' class="wedding-day"' : '';
+        html += `<span${cls}>${d}</span>`;
+      }
+      calDaysGrid.innerHTML = html;
+    }
+    renderMonth(calIdx);
+
+    document.getElementById('calPad').addEventListener('click', () => {
+      calPage.classList.add('flipping');
+      setTimeout(() => {
+        calIdx = (calIdx + 1) % calMonths.length;
+        renderMonth(calIdx);
+        calPage.classList.remove('flipping');
+      }, 240);
+    });
+
+    document.getElementById('btnIcs').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ZAFA//Boda Karen y Aslhey//ES',
+        'BEGIN:VEVENT', 'DTSTART:20261226T010000Z', 'DTEND:20261226T070000Z',
+        'SUMMARY:Boda Karen & Aslhey',
+        'DESCRIPTION:Karen Judyza Gonzalez Angulo & Jesus Aslhey Espinosa Obando. Lluvia de sobres.',
+        'LOCATION:Salón Zafa',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = u; a.download = 'Boda-Karen-y-Aslhey.ics'; a.click();
+      URL.revokeObjectURL(u);
+    });
+
+    // =====================================================
+    // 6. RSVP + WHATSAPP CONFIRMATION
+    // =====================================================
+    let rsvpVal = 'yes';
+    const optYes = document.getElementById('optYes');
+    const optNo = document.getElementById('optNo');
+    const inpName = document.getElementById('inpName');
+    const selPasses = document.getElementById('selPasses');
+    const inpNote = document.getElementById('inpNote');
+    const rsvpMsg = document.getElementById('rsvpMsg');
+
+    function setOpt(v) {
+      rsvpVal = v;
+      optYes.classList.toggle('on', v === 'yes');
+      optNo.classList.toggle('on', v === 'no');
+      selPasses.disabled = v === 'no';
+    }
+    optYes.addEventListener('click', () => setOpt('yes'));
+    optNo.addEventListener('click', () => setOpt('no'));
+
+    function saveRsvp() {
+      const name = inpName.value.trim() || 'Invitado';
+      const p = rsvpVal === 'yes' ? selPasses.value : '0';
+      rsvpMsg.textContent = rsvpVal === 'yes'
+        ? `¡Gracias, ${name}! Confirmaste ${p} asistente(s) para la boda de Karen & Aslhey.`
+        : `Gracias por avisarnos, ${name}. Te tendremos presente en esta noche especial.`;
+      rsvpMsg.classList.add('show');
+    }
+    document.getElementById('btnConfirm').addEventListener('click', saveRsvp);
+    document.getElementById('btnWa').addEventListener('click', () => {
+      saveRsvp();
+      const name = inpName.value.trim() || 'Invitado';
+      const p = rsvpVal === 'yes' ? selPasses.value : '0';
+      const note = inpNote.value.trim();
+      const text = rsvpVal === 'yes'
+        ? `¡Hola! Soy ${name}. Confirmo mi asistencia a la boda de Karen & Aslhey el 25 de diciembre en Salón Zafa (${p} asistente/s).${note ? ` Mensaje: ${note}` : ''}`
+        : `¡Hola! Soy ${name}. Lamentablemente no podré asistir a la boda de Karen & Aslhey, ¡les deseo toda la felicidad!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+
+    window.addEventListener('load', () => {
+      initGlitter();
+      glitterAnimId = requestAnimationFrame(renderGlitter);
+      initMotes();
+      animateMotes();
+    });
+    window.addEventListener('resize', () => {
+      if (!isOpened) initGlitter();
+      initMotes();
+    });
+  </script>
+</body>
+</html>
