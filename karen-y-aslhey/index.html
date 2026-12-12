@@ -476,19 +476,20 @@
       z-index: 1;
       background: linear-gradient(180deg, #E8D5A7 0%, #F6ECD4 100%);
     }
-    /* Letter tucked cleanly INSIDE the envelope pocket */
+    /* Letter stays neatly tucked inside when closed, then glides out cleanly */
     .env-letter {
       position: absolute; left: 16px; right: 16px; bottom: 26px;
       background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F2 100%);
       color: var(--espresso);
       border: 1.5px solid var(--gold);
       border-radius: 8px;
-      padding: 20px 18px 28px;
+      padding: 20px 18px 26px;
       text-align: center;
       box-shadow: 0 14px 34px rgba(43, 32, 23, 0.14);
-      z-index: 2; will-change: transform;
-      transform: translateY(calc(12px - var(--open, 0) * 136px)) scale(calc(0.95 + var(--open, 0) * 0.05));
-      transition: transform 0.16s linear;
+      z-index: 2; will-change: transform, opacity;
+      opacity: clamp(0, calc((var(--open, 0) - 0.12) * 3.5), 1);
+      transform: translateY(calc(30px - var(--open, 0) * 155px)) scale(calc(0.88 + var(--open, 0) * 0.12));
+      transition: transform 0.16s linear, opacity 0.16s linear;
     }
     .env-letter::before {
       content: ''; position: absolute; inset: 7px;
@@ -853,8 +854,8 @@
                   <div class="letter-monogram">✦ K &amp; A ✦</div>
                   <h3>Querida familia y amigos,</h3>
                   <p>
-                    Hoy celebramos el amor que nos unió y el camino que comenzamos juntos.
-                    Con inmensa alegría, <strong>Karen Judyza</strong> y <strong>Jesus Aslhey</strong>
+                    Hoy celebramos el amor que nos unió y el camino que comenzamos juntos.<br>
+                    <span style="display: inline-block; margin: 5px 0; white-space: nowrap; color: var(--espresso);"><strong>Karen Judyza &amp; Jesus Aslhey</strong></span><br>
                     te invitamos a ser testigo de nuestro «Sí, acepto» y disfrutar una noche llena de bendiciones.
                   </p>
                 </div>
