@@ -1004,16 +1004,7 @@
               <input id="inpName" type="text" placeholder="Ej. María Fernanda López" />
             </div>
             <div class="ed-field">
-              <label for="selPasses">Número de asistentes</label>
-              <select id="selPasses">
-                <option value="1">1 persona</option>
-                <option value="2" selected>2 personas</option>
-                <option value="3">3 personas</option>
-                <option value="4">4 personas</option>
-              </select>
-            </div>
-            <div class="ed-field">
-              <label for="inpNote">Mensaje para los novios o canción sugerida</label>
+              <label for="inpNote">Mensaje para los novios (opcional)</label>
               <input id="inpNote" type="text" placeholder="¡Muchas felicidades!..." />
             </div>
 
@@ -1024,9 +1015,8 @@
         </section>
 
         <footer class="zafa-colophon">
-          <img src="./assets/zafa-logo.png" alt="Salón de Eventos Zafa" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(214,178,94,0.6); margin-bottom: 8px;" />
-          <div>Invitación interactiva · Buenaventura</div>
-          <b>SALÓN DE EVENTOS ZAFA</b>
+          <b>Karen &amp; Aslhey</b>
+          <div style="margin-top: 4px; opacity: 0.7;">25 · 12 · 2026</div>
         </footer>
       </div>
     </div>
@@ -1307,13 +1297,12 @@
     });
 
     // =====================================================
-    // 6. RSVP + WHATSAPP CONFIRMATION
+    // 6. RSVP + WHATSAPP CONFIRMATION (CLEAN, NO SELF-CHOSEN PASSES)
     // =====================================================
     let rsvpVal = 'yes';
     const optYes = document.getElementById('optYes');
     const optNo = document.getElementById('optNo');
     const inpName = document.getElementById('inpName');
-    const selPasses = document.getElementById('selPasses');
     const inpNote = document.getElementById('inpNote');
     const rsvpMsg = document.getElementById('rsvpMsg');
 
@@ -1321,16 +1310,14 @@
       rsvpVal = v;
       optYes.classList.toggle('on', v === 'yes');
       optNo.classList.toggle('on', v === 'no');
-      selPasses.disabled = v === 'no';
     }
     optYes.addEventListener('click', () => setOpt('yes'));
     optNo.addEventListener('click', () => setOpt('no'));
 
     function saveRsvp() {
       const name = inpName.value.trim() || 'Invitado';
-      const p = rsvpVal === 'yes' ? selPasses.value : '0';
       rsvpMsg.textContent = rsvpVal === 'yes'
-        ? `¡Gracias, ${name}! Confirmaste ${p} asistente(s) para la boda de Karen & Aslhey.`
+        ? `¡Gracias, ${name}! Tu asistencia a la boda de Karen & Aslhey quedó confirmada.`
         : `Gracias por avisarnos, ${name}. Te tendremos presente en esta noche especial.`;
       rsvpMsg.classList.add('show');
     }
@@ -1338,10 +1325,9 @@
     document.getElementById('btnWa').addEventListener('click', () => {
       saveRsvp();
       const name = inpName.value.trim() || 'Invitado';
-      const p = rsvpVal === 'yes' ? selPasses.value : '0';
       const note = inpNote.value.trim();
       const text = rsvpVal === 'yes'
-        ? `¡Hola! Soy ${name}. Confirmo mi asistencia a la boda de Karen & Aslhey el 25 de diciembre en Salón Zafa (${p} asistente/s).${note ? ` Mensaje: ${note}` : ''}`
+        ? `¡Hola! Soy ${name}. Confirmo mi asistencia a la boda de Karen & Aslhey el 25 de diciembre en Salón de Eventos Zafa.${note ? ` Mensaje: ${note}` : ''}`
         : `¡Hola! Soy ${name}. Lamentablemente no podré asistir a la boda de Karen & Aslhey, ¡les deseo toda la felicidad!`;
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
