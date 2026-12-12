@@ -214,22 +214,23 @@
     }
 
     /* =========================================
-       SCENE 2: LUMINOUS WHITE & GOLD HERO
+       SCENE 2: LUMINOUS WHITE & GOLD HERO (FITS 100% ABOVE THE FOLD)
        ========================================= */
     .hero-stage {
       position: relative;
-      height: 844px; min-height: 100%;
+      height: 100%;
+      min-height: 100%;
       overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-      text-align: center; padding: 48px 24px 32px;
+      text-align: center; padding: 34px 22px 20px;
       background: var(--pearl);
     }
 
     .hero-bg-img {
       position: absolute; inset: -3%;
-      background-image: url('./assets/hero_white_gold.jpg');
+      background-image: url('./assets/hero_white_gold_floral.jpg');
       background-size: cover;
-      background-position: center 48%;
+      background-position: center 50%;
       transform: scale(1.03);
       z-index: 0;
     }
@@ -323,13 +324,25 @@
     }
 
     .scroll-cue {
-      font-size: 9px; letter-spacing: 3.4px; text-transform: uppercase;
-      color: var(--gold-deep); opacity: 0.8;
-      animation: floatCue 2.4s ease-in-out infinite;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(184, 142, 56, 0.65);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      box-shadow: 0 6px 18px rgba(138, 101, 29, 0.16);
+      cursor: pointer;
+      animation: floatUpCue 1.9s ease-in-out infinite;
     }
-    @keyframes floatCue {
-      0%, 100% { transform: translateY(0); opacity: 0.45; }
-      50% { transform: translateY(5px); opacity: 0.95; }
+    @keyframes floatUpCue {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(-5px); opacity: 1; }
     }
 
     /* =========================================
@@ -768,7 +781,7 @@
               <div class="cd-unit-wrap"><div class="cd-val" id="cdM">--</div><div class="cd-lbl">Min</div></div>
               <div class="cd-unit-wrap"><div class="cd-val" id="cdS">--</div><div class="cd-lbl">Seg</div></div>
             </div>
-            <div class="scroll-cue">↓ Desliza ↓</div>
+            <button class="scroll-cue" id="btnScrollCue" type="button">↑ Desliza hacia arriba ↑</button>
           </div>
         </section>
 
@@ -1069,6 +1082,9 @@
     gCanvas.addEventListener('pointermove', (e) => { if (!pointerActive) return; scatterGlitter(e.clientX, e.clientY, 72, 12); });
     window.addEventListener('pointerup', () => { pointerActive = false; lastPtr = null; });
     document.getElementById('btnTapOpen').addEventListener('click', openCurtains);
+    document.getElementById('btnScrollCue').addEventListener('click', () => {
+      document.getElementById('envelopeSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     document.getElementById('btnReplay').addEventListener('click', () => {
       document.getElementById('invScroll').scrollTo({ top: 0, behavior: 'instant' });
