@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Karen & Aslhey — 25 · 12 · 2026 | Salón Zafa</title>
+  <title>Karen & Aslhey — 25 · 12 · 2026 | Salón de Eventos Zafa</title>
+  <meta name="description" content="Te invitamos a celebrar la boda de Karen Judyza Gonzalez Angulo y Jesus Aslhey Espinosa Obando · Viernes 25 de diciembre · 8:00 PM · Salón de Eventos Zafa, Buenaventura." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nuestra Boda · Karen & Aslhey — 25 de Diciembre" />
+  <meta property="og:description" content="Viernes 25 de diciembre de 2026 · 8:00 PM · Salón de Eventos Zafa, Buenaventura. Toca para abrir tu invitación interactiva." />
+  <meta property="og:image" content="https://josmarc9.github.io/zafa-invitaciones-demo/karen-y-aslhey/assets/hero_white_gold_floral.jpg" />
+  <meta property="og:url" content="https://josmarc9.github.io/zafa-invitaciones-demo/karen-y-aslhey/" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -631,14 +638,32 @@
       background-image: url('./assets/salon_white_gold.jpg');
       background-size: cover; background-position: center;
     }
+    .venue-logo {
+      width: 78px; height: 78px;
+      border-radius: 50%;
+      margin: -48px auto 12px;
+      position: relative; z-index: 4;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(43, 32, 23, 0.24);
+      background: #0B0B0D;
+      object-fit: cover;
+      display: block;
+    }
     .venue-title {
       text-align: center; font-family: var(--serif);
       font-size: 30px; color: var(--espresso); margin-bottom: 4px;
     }
     .venue-address {
-      text-align: center; font-size: 12px; letter-spacing: 1px;
-      color: var(--espresso-soft); margin-bottom: 18px;
+      text-align: center; font-size: 12px; letter-spacing: 0.8px;
+      color: var(--espresso-soft); margin-bottom: 16px; line-height: 1.5;
     }
+    .map-embed-wrap {
+      width: 100%; height: 175px; border-radius: 14px; overflow: hidden;
+      border: 1.5px solid rgba(184, 142, 56, 0.55);
+      margin: 0 auto 16px; max-width: 320px;
+      box-shadow: 0 12px 30px rgba(43, 32, 23, 0.12);
+    }
+    .map-embed-wrap iframe { width: 100%; height: 100%; border: 0; }
     .venue-links {
       display: flex; justify-content: center; gap: 10px;
     }
@@ -884,11 +909,20 @@
             </div>
 
             <div class="reveal-el" style="text-align: center;">
-              <div class="venue-title">Salón Zafa</div>
-              <div class="venue-address">Viernes 25 de Diciembre · Hora de inicio: 8:00 PM</div>
+              <img class="venue-logo" src="./assets/zafa-logo.png" alt="Salón de Eventos Zafa" />
+              <div class="venue-title">Salón de Eventos Zafa</div>
+              <div class="venue-address">Cl. 2a #65a-46 · Buenaventura, Valle del Cauca<br>Viernes 25 de Diciembre · 8:00 PM</div>
+              <div class="map-embed-wrap">
+                <iframe
+                  title="Mapa Salón de Eventos Zafa Buenaventura"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=3.8737732,-76.9978654&z=16&output=embed">
+                </iframe>
+              </div>
               <div class="venue-links">
-                <a class="btn-gold-luxury" target="_blank" rel="noopener" href="https://maps.google.com/?q=Salon+Zafa">Google Maps</a>
-                <a class="btn-gold-outline" target="_blank" rel="noopener" href="https://waze.com/ul?q=Salon+Zafa">Waze</a>
+                <a class="btn-gold-luxury" target="_blank" rel="noopener" href="https://maps.google.com/?q=3.8737732,-76.9978654">Google Maps</a>
+                <a class="btn-gold-outline" target="_blank" rel="noopener" href="https://waze.com/ul?ll=3.8737732,-76.9978654&navigate=yes">Waze</a>
               </div>
             </div>
           </section>
@@ -957,8 +991,9 @@
         </section>
 
         <footer class="zafa-colophon">
-          Invitación interactiva · Salón Zafa
-          <b>ZAFA EVENTOS</b>
+          <img src="./assets/zafa-logo.png" alt="Salón de Eventos Zafa" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(214,178,94,0.6); margin-bottom: 8px;" />
+          <div>Invitación interactiva · Buenaventura</div>
+          <b>SALÓN DE EVENTOS ZAFA</b>
         </footer>
       </div>
     </div>
@@ -1256,7 +1291,7 @@
         'BEGIN:VEVENT', 'DTSTART:20261226T010000Z', 'DTEND:20261226T070000Z',
         'SUMMARY:Boda Karen & Aslhey',
         'DESCRIPTION:Karen Judyza Gonzalez Angulo & Jesus Aslhey Espinosa Obando. Lluvia de sobres.',
-        'LOCATION:Salón Zafa',
+        'LOCATION:Salón de Eventos Zafa, Cl. 2a #65a-46, Buenaventura, Valle del Cauca',
         'END:VEVENT', 'END:VCALENDAR'
       ].join('\r\n');
       const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
