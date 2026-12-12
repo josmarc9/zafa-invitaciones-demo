@@ -438,88 +438,113 @@
     }
 
     /* =========================================
-       SCENE 3: PEARL WHITE & GOLD LACE ENVELOPE (SCROLL-DRIVEN)
+       SCENE 3: REALISTIC 3D WHITE & GOLD STATIONERY ENVELOPE
        ========================================= */
     .env-container {
-      max-width: 320px; margin: 24px auto 6px; perspective: 1100px;
+      max-width: 326px; margin: 28px auto 6px; perspective: 1200px;
     }
     .env-scene {
-      position: relative; height: 375px; cursor: pointer;
+      position: relative; height: 390px; cursor: pointer;
     }
+    /* Interior champagne-gold liner */
     .env-back {
       position: absolute; left: 0; right: 0; bottom: 0;
-      height: 172px; border-radius: 14px; background: #DFD2BC; z-index: 1;
+      height: 184px; border-radius: 12px;
+      background: linear-gradient(180deg, #D9BA73 0%, #EFE1BE 45%, #E4D2A8 100%);
+      border: 1px solid rgba(184, 142, 56, 0.7);
+      box-shadow: 0 22px 46px rgba(43, 32, 23, 0.18);
+      z-index: 1;
     }
+    /* Top triangular flap with 3D fold */
     .env-flap-3d {
-      position: absolute; bottom: 76px; left: 0; right: 0; height: 96px;
-      background: linear-gradient(180deg, #FBF7EF, #E9DEC9);
+      position: absolute; bottom: 82px; left: 0; right: 0; height: 102px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F3EBDC 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transform: rotateX(calc(var(--open, 0) * 178deg));
-      z-index: 4;
+      transform: rotateX(calc(var(--open, 0) * 176deg));
+      z-index: 5;
       transition: transform 0.16s linear;
-      filter: drop-shadow(0 4px 6px rgba(43, 32, 23, 0.12));
+      filter: drop-shadow(0 5px 8px rgba(43, 32, 23, 0.14));
     }
     .env-scene.flap-behind .env-flap-3d {
       z-index: 1;
-      background: linear-gradient(180deg, #E2D5BE, #EFE6D5);
+      background: linear-gradient(180deg, #E8D5A7 0%, #F6ECD4 100%);
     }
+    /* Letter tucked cleanly INSIDE the envelope pocket */
     .env-letter {
-      position: absolute; left: 14px; right: 14px; bottom: 22px;
-      background: #FFFFFF;
+      position: absolute; left: 16px; right: 16px; bottom: 26px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F2 100%);
       color: var(--espresso);
       border: 1.5px solid var(--gold);
-      border-radius: 10px;
-      padding: 22px 18px 24px;
+      border-radius: 8px;
+      padding: 20px 18px 28px;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(43, 32, 23, 0.14);
+      box-shadow: 0 14px 34px rgba(43, 32, 23, 0.14);
       z-index: 2; will-change: transform;
-      transform: translateY(calc(16px - var(--open, 0) * 165px)) scale(calc(0.94 + var(--open, 0) * 0.06));
+      transform: translateY(calc(12px - var(--open, 0) * 136px)) scale(calc(0.95 + var(--open, 0) * 0.05));
       transition: transform 0.16s linear;
     }
     .env-letter::before {
       content: ''; position: absolute; inset: 7px;
-      border: 1px solid rgba(184, 142, 56, 0.38);
-      border-radius: 6px; pointer-events: none;
+      border: 1px solid rgba(184, 142, 56, 0.36);
+      border-radius: 5px; pointer-events: none;
+    }
+    .letter-monogram {
+      font-family: var(--serif); font-size: 11px; letter-spacing: 4px;
+      color: var(--gold); margin-bottom: 4px; text-transform: uppercase;
     }
     .env-letter h3 {
-      font-family: var(--script); font-size: 32px; font-weight: 400;
-      color: var(--gold-deep); margin-bottom: 6px;
+      font-family: var(--script); font-size: 31px; font-weight: 400;
+      color: var(--gold-deep); margin-bottom: 6px; line-height: 1.1;
     }
     .env-letter p {
       font-family: var(--serif); font-size: 15px; line-height: 1.52; color: var(--espresso-soft);
     }
-    .env-body {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 172px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #FFFFFF, #F3EBDC);
-      border: 1.5px solid rgba(184, 142, 56, 0.72);
-      box-shadow: 0 20px 44px rgba(43, 32, 23, 0.16);
-      z-index: 3; overflow: hidden;
+    /* Front envelope pocket with real diagonal left, right & bottom V-folds */
+    .env-pocket-wrap {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 184px;
+      border-radius: 12px; overflow: hidden; z-index: 4; pointer-events: none;
+      border: 1.5px solid rgba(184, 142, 56, 0.65);
     }
-    .env-body::before {
-      content: ''; position: absolute; inset: 7px;
-      border: 1.5px dotted rgba(184, 142, 56, 0.55); border-radius: 10px;
+    .env-fold-left {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #FAF5EA 0%, #EDE2CE 100%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+    }
+    .env-fold-right {
+      position: absolute; inset: 0;
+      background: linear-gradient(225deg, #FAF5EA 0%, #E9DEC8 100%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+    }
+    .env-fold-bottom {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5EDE0 100%);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      filter: drop-shadow(0 -3px 6px rgba(43, 32, 23, 0.08));
+    }
+    /* Delicate gold V-trim SVG over the envelope folds */
+    .env-gold-v {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
     }
     .env-seal {
-      position: absolute; left: 50%; bottom: 64px;
-      width: 56px; height: 56px; border-radius: 50%;
+      position: absolute; left: 50%; bottom: 72px;
+      width: 54px; height: 54px; border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #FFF6D6, #D6B25E 52%, #8F681D 100%);
       color: #FFFFFF;
-      font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 18px;
+      font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 17px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 20px rgba(138, 101, 29, 0.38);
-      z-index: 5; pointer-events: none;
-      transform: translateX(-50%) scale(calc(1 - var(--open, 0) * 0.4));
-      opacity: calc(1 - var(--open, 0) * 1.6);
+      box-shadow: 0 8px 20px rgba(138, 101, 29, 0.36);
+      z-index: 6; pointer-events: none;
+      transform: translateX(-50%) scale(calc(1 - var(--open, 0) * 0.35));
+      opacity: calc(1 - var(--open, 0) * 1.5);
       transition: transform 0.16s linear, opacity 0.16s linear;
     }
 
     /* =========================================
-       SCENE 4: FULL-MONTH 3D FLIP CALENDAR (DEC 25, 2026)
+       SCENE 4: FIXED DECEMBER 2026 CALENDAR
        ========================================= */
     .cal-pad-wrap {
-      perspective: 1200px; max-width: 312px; margin: 0 auto 22px;
+      max-width: 312px; margin: 0 auto 22px;
     }
     .cal-pad {
       position: relative;
@@ -527,7 +552,6 @@
       border: 1.5px solid var(--gold); border-radius: 14px;
       padding: 20px 16px 18px;
       box-shadow: 0 20px 46px rgba(43, 32, 23, 0.14), 0 6px 0 -2px #EFE7D8, 0 11px 0 -4px #DFD2BC;
-      cursor: pointer;
     }
     .cal-rings {
       display: flex; justify-content: center; gap: 46px;
@@ -623,28 +647,30 @@
     .et-event span { display: block; font-size: 11px; color: var(--espresso-soft); margin-top: 2px; }
 
     /* =========================================
-       SCENE 6: ARCHED SALÓN ZAFA LOCATION
+       SCENE 6: AUTHENTIC SALÓN DE EVENTOS ZAFA LOCATION CARD
        ========================================= */
-    .arch-frame {
-      max-width: 276px; margin: 0 auto 22px; padding: 7px;
-      border: 1.5px solid rgba(184, 142, 56, 0.72);
-      border-radius: 150px 150px 12px 12px;
-      background: #FFFFFF;
-      box-shadow: 0 20px 48px rgba(43, 32, 23, 0.14);
+    .venue-card {
+      max-width: 332px;
+      margin: 10px auto 0;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(184, 142, 56, 0.65);
+      border-radius: 22px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(43, 32, 23, 0.12);
+      backdrop-filter: blur(8px);
     }
-    .arch-photo {
-      width: 100%; height: 286px;
-      border-radius: 142px 142px 8px 8px;
-      background-image: url('./assets/salon_white_gold.jpg');
-      background-size: cover; background-position: center;
+    .venue-logo-halo {
+      width: 108px; height: 108px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      padding: 4px;
+      background: linear-gradient(135deg, #FAF0D1, #B88E38, #8A651D);
+      box-shadow: 0 12px 30px rgba(138, 101, 29, 0.28);
     }
     .venue-logo {
-      width: 78px; height: 78px;
+      width: 100%; height: 100%;
       border-radius: 50%;
-      margin: -48px auto 12px;
-      position: relative; z-index: 4;
-      border: 2px solid var(--gold);
-      box-shadow: 0 10px 26px rgba(43, 32, 23, 0.24);
       background: #0B0B0D;
       object-fit: cover;
       display: block;
@@ -810,7 +836,7 @@
           </div>
         </section>
 
-        <!-- SEAMLESS WHITE SILK BAND 1: ENVELOPE + REAL DEC 2026 CALENDAR -->
+        <!-- SEAMLESS WHITE SILK BAND 1: REAL 3D ENVELOPE + FIXED DEC 25 CALENDAR -->
         <div class="silk-band">
           <section class="band-section" id="envelopeSection">
             <div class="env-container">
@@ -818,6 +844,7 @@
                 <div class="env-back"></div>
                 <div class="env-flap-3d"></div>
                 <div class="env-letter">
+                  <div class="letter-monogram">✦ K &amp; A ✦</div>
                   <h3>Querida familia y amigos,</h3>
                   <p>
                     Con la bendición de Dios y el amor de quienes nos rodean,
@@ -825,7 +852,15 @@
                     la alegría de unir nuestras vidas en una noche inolvidable.
                   </p>
                 </div>
-                <div class="env-body"></div>
+                <div class="env-pocket-wrap">
+                  <div class="env-fold-left"></div>
+                  <div class="env-fold-right"></div>
+                  <div class="env-fold-bottom"></div>
+                  <svg class="env-gold-v" viewBox="0 0 326 184" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0,0 L163,100 L326,0" fill="none" stroke="rgba(184,142,56,0.48)" stroke-width="1.2" />
+                    <path d="M0,184 L163,81 L326,184" fill="none" stroke="rgba(184,142,56,0.55)" stroke-width="1.3" />
+                  </svg>
+                </div>
                 <div class="env-seal">K&amp;A</div>
               </div>
             </div>
@@ -834,8 +869,8 @@
           <section class="band-section" id="calendarSection" style="padding-top: 8px;">
             <div class="reveal-el">
               <div class="kicker">Reserva la fecha</div>
-              <h2 class="heading">Pasa la página</h2>
-              <p class="sub-italic">Toca el calendario para llegar hasta nuestro gran día</p>
+              <h2 class="heading">Nuestro Gran Día</h2>
+              <p class="sub-italic">Guarda esta fecha especial en tu calendario</p>
             </div>
 
             <div class="cal-pad-wrap reveal-el">
@@ -843,7 +878,7 @@
                 <div class="cal-rings"><span></span><span></span><span></span></div>
                 <div class="cal-page" id="calPage">
                   <div class="cal-head">
-                    <span class="cal-month-title" id="calMonthName">Octubre</span>
+                    <span class="cal-month-title">Diciembre</span>
                     <span class="cal-year">2026</span>
                   </div>
                   <div class="cal-weekdays">
@@ -851,13 +886,13 @@
                   </div>
                   <div class="cal-days" id="calDaysGrid"></div>
                 </div>
-                <div class="cal-tap-hint" id="calHint">Toca para pasar la hoja →</div>
+                <div class="cal-tap-hint">✦ Viernes 25 de Diciembre · 8:00 PM ✦</div>
               </div>
             </div>
 
             <div class="reveal-el" style="text-align: center;">
               <div class="cal-footer-copy">Viernes, 25 de Diciembre de 2026</div>
-              <div class="cal-footer-sub">Inicio a las 8:00 PM · Salón Zafa</div>
+              <div class="cal-footer-sub">Inicio a las 8:00 PM · Salón de Eventos Zafa</div>
               <button class="btn-gold-luxury" id="btnIcs" type="button">Agregar a mi calendario</button>
             </div>
           </section>
@@ -896,7 +931,7 @@
           <div class="lace-bottom"></div>
         </section>
 
-        <!-- SEAMLESS WHITE SILK BAND 2: LOCATION SALÓN ZAFA -->
+        <!-- SEAMLESS WHITE SILK BAND 2: LOCATION SALÓN DE EVENTOS ZAFA -->
         <div class="silk-band">
           <section class="band-section" id="locationSection">
             <div class="reveal-el">
@@ -904,12 +939,10 @@
               <h2 class="heading">Ubicación</h2>
             </div>
 
-            <div class="arch-frame reveal-el">
-              <div class="arch-photo"></div>
-            </div>
-
-            <div class="reveal-el" style="text-align: center;">
-              <img class="venue-logo" src="./assets/zafa-logo.png" alt="Salón de Eventos Zafa" />
+            <div class="venue-card reveal-el">
+              <div class="venue-logo-halo">
+                <img class="venue-logo" src="./assets/zafa-logo.png" alt="Salón de Eventos Zafa" />
+              </div>
               <div class="venue-title">Salón de Eventos Zafa</div>
               <div class="venue-address">Cl. 2a #65a-46 · Buenaventura, Valle del Cauca<br>Viernes 25 de Diciembre · 8:00 PM</div>
               <div class="map-embed-wrap">
@@ -1247,43 +1280,15 @@
     tickCd();
     setInterval(tickCd, 1000);
 
-    // 2026 real weekday offsets (Mon=0 ... Sun=6):
-    // Oct 1, 2026 = Thursday (3), 31 days
-    // Nov 1, 2026 = Sunday (6), 30 days
-    // Dec 1, 2026 = Tuesday (1), 31 days, Wedding Day = Friday 25
-    const calMonths = [
-      { name: 'Octubre', offset: 3, days: 31, highlight: null, hint: 'Toca para pasar a Noviembre →' },
-      { name: 'Noviembre', offset: 6, days: 30, highlight: null, hint: 'Toca para llegar a Diciembre →' },
-      { name: 'Diciembre', offset: 1, days: 31, highlight: 25, hint: '✦ Viernes 25 de Diciembre · 8:00 PM ✦' },
-    ];
-    let calIdx = 2; // Start directly on December 2026 (and allow flipping through months)
-    const calPage = document.getElementById('calPage');
-    const calMonthName = document.getElementById('calMonthName');
-    const calDaysGrid = document.getElementById('calDaysGrid');
-    const calHint = document.getElementById('calHint');
-
-    function renderMonth(idx) {
-      const m = calMonths[idx];
-      calMonthName.textContent = m.name;
-      calHint.textContent = m.hint;
-      let html = '';
-      for (let i = 0; i < m.offset; i++) html += '<span></span>';
-      for (let d = 1; d <= m.days; d++) {
-        const cls = d === m.highlight ? ' class="wedding-day"' : '';
-        html += `<span${cls}>${d}</span>`;
+    // Fixed December 2026 calendar (Dec 1, 2026 = Tuesday -> offset 1, 31 days, Wedding = Friday 25)
+    (function renderDec2026() {
+      const grid = document.getElementById('calDaysGrid');
+      let html = '<span></span>';
+      for (let d = 1; d <= 31; d++) {
+        html += `<span${d === 25 ? ' class="wedding-day"' : ''}>${d}</span>`;
       }
-      calDaysGrid.innerHTML = html;
-    }
-    renderMonth(calIdx);
-
-    document.getElementById('calPad').addEventListener('click', () => {
-      calPage.classList.add('flipping');
-      setTimeout(() => {
-        calIdx = (calIdx + 1) % calMonths.length;
-        renderMonth(calIdx);
-        calPage.classList.remove('flipping');
-      }, 240);
-    });
+      grid.innerHTML = html;
+    })();
 
     document.getElementById('btnIcs').addEventListener('click', () => {
       const ics = [
