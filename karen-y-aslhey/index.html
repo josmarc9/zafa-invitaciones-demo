@@ -234,20 +234,22 @@
     }
 
     .hero-bg-img {
-      position: absolute; inset: -3%;
+      position: absolute;
+      left: -3%; right: -3%;
+      top: -10%; bottom: 4%;
       background-image: url('./assets/hero_white_gold_floral.jpg');
       background-size: cover;
-      background-position: center 50%;
-      transform: scale(1.03);
+      background-position: center 62%;
+      transform: scale(1.01);
       z-index: 0;
     }
     .hero-stage.active .hero-bg-img {
       animation: ivoryDrift 11s ease-in-out infinite;
     }
     @keyframes ivoryDrift {
-      0%   { transform: scale(1.02) translate(0px, 0px); }
-      50%  { transform: scale(1.06) translate(0px, -5px); }
-      100% { transform: scale(1.02) translate(0px, 0px); }
+      0%   { transform: scale(1.00) translate(0px, 0px); }
+      50%  { transform: scale(1.03) translate(0px, -4px); }
+      100% { transform: scale(1.00) translate(0px, 0px); }
     }
 
     /* Soft pearl-ivory vignette at top and bottom for crisp editorial contrast */
@@ -255,12 +257,13 @@
       position: absolute; inset: 0; z-index: 1;
       background: linear-gradient(
         180deg,
-        rgba(252, 249, 244, 0.92) 0%,
-        rgba(252, 249, 244, 0.58) 22%,
-        rgba(252, 249, 244, 0.0) 36%,
-        rgba(252, 249, 244, 0.0) 64%,
-        rgba(252, 249, 244, 0.82) 80%,
-        rgba(252, 249, 244, 0.97) 100%
+        rgba(252, 249, 244, 0.94) 0%,
+        rgba(252, 249, 244, 0.62) 19%,
+        rgba(252, 249, 244, 0.0) 31%,
+        rgba(252, 249, 244, 0.0) 60%,
+        rgba(252, 249, 244, 0.88) 73%,
+        rgba(252, 249, 244, 0.98) 86%,
+        rgba(252, 249, 244, 1) 100%
       );
     }
 
@@ -301,7 +304,10 @@
 
     .hero-invite-line {
       font-family: var(--serif); font-style: italic;
-      font-size: 17px; color: var(--espresso-soft); margin-bottom: 10px;
+      font-size: 17.5px; font-weight: 500;
+      color: var(--espresso);
+      text-shadow: 0 1px 10px rgba(252, 249, 244, 0.95);
+      margin-bottom: 10px;
     }
     .hero-date-ribbon {
       font-family: var(--serif); font-variant-numeric: lining-nums;
@@ -847,9 +853,9 @@
                   <div class="letter-monogram">✦ K &amp; A ✦</div>
                   <h3>Querida familia y amigos,</h3>
                   <p>
-                    Con la bendición de Dios y el amor de quienes nos rodean,
-                    <strong>Karen Judyza</strong> y <strong>Jesus Aslhey</strong> queremos compartir contigo
-                    la alegría de unir nuestras vidas en una noche inolvidable.
+                    Hoy celebramos el amor que nos unió y el camino que comenzamos juntos.
+                    Con inmensa alegría, <strong>Karen Judyza</strong> y <strong>Jesus Aslhey</strong>
+                    te invitamos a ser testigo de nuestro «Sí, acepto» y disfrutar una noche llena de bendiciones.
                   </p>
                 </div>
                 <div class="env-pocket-wrap">
@@ -898,34 +904,34 @@
           </section>
         </div>
 
-        <!-- SCENE 5: EDITORIAL TIMELINE -->
+        <!-- SCENE 5: EDITORIAL MOMENTS (NO INVENTED TIMES) -->
         <section class="pearl-surface" id="timelineSection">
           <div class="lace-top"></div>
           <div class="reveal-el">
             <div class="kicker">La velada</div>
-            <h2 class="heading">Itinerario</h2>
+            <h2 class="heading">Momentos de la Noche</h2>
           </div>
 
           <div class="editorial-timeline reveal-el">
             <div class="et-row">
               <div class="et-time">8:00 PM</div>
               <div class="et-dot"></div>
-              <div class="et-event"><strong>Recepción</strong><span>Bienvenida en Salón Zafa</span></div>
+              <div class="et-event"><strong>Recepción</strong><span>Bienvenida en Salón de Eventos Zafa</span></div>
             </div>
             <div class="et-row">
-              <div class="et-time">8:30 PM</div>
+              <div class="et-time">✦</div>
               <div class="et-dot"></div>
-              <div class="et-event"><strong>Ceremonia</strong><span>Entrada de Karen &amp; Aslhey</span></div>
+              <div class="et-event"><strong>Ceremonia</strong><span>Nuestro «Sí, acepto»</span></div>
             </div>
             <div class="et-row">
-              <div class="et-time">9:30 PM</div>
+              <div class="et-time">✦</div>
               <div class="et-dot"></div>
               <div class="et-event"><strong>Brindis &amp; Cena</strong><span>Celebración en familia</span></div>
             </div>
             <div class="et-row">
-              <div class="et-time">10:30 PM</div>
+              <div class="et-time">✦</div>
               <div class="et-dot"></div>
-              <div class="et-event"><strong>Primer Baile</strong><span>Música, baile y fiesta</span></div>
+              <div class="et-event"><strong>Baile &amp; Fiesta</strong><span>Música y alegría toda la noche</span></div>
             </div>
           </div>
           <div class="lace-bottom"></div>
